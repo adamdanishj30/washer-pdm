@@ -1,0 +1,56 @@
+# Arduino / ESP32 build artifacts
+**/build/
+*.bin
+*.elf
+*.map
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+**/desktop.ini
+.~lock.*
+.vscode/
+.idea/
+firmware/tapo-esp32-ref/
+
+# Windows Hardware Drivers
+CP210x_Universal_Windows_Driver/
+
+# Antigravity ECC framework assets
+.agents/*
+!.agents/ecc-install-state.json
+
+# Environment and Secrets (ECC Security Rule)
+secrets.h
+.env
+.env.local
+
+*.zip
+*.bak_unscaled
+.agents/ecc-install-state.json
+
+# Local scratch and internal files (not for public repo)
+Hackathon/
+IoT Class/
+archive/
+paperResearch/
+scratch/
+ml/ClaudeRecommendation/
+ml/outputs/
+data/.firebase_usage.json
+*.joblib
+
+# Agent configuration files
+AGENTS.md
+CLAUDE.md
+.agents/
+
+# Internal development notes & handoffs
+docs/handoffs/
+docs/proposals/

@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "canonical_reference_rms": 120.0,
+  "global_stats": {
+    "mean": 181.29,
+    "std": 140.14,
+    "median": 149.5,
+    "p95": 469.1,
+    "count": 5633
+  },
+  "phase_conditioned_baselines": {
+    "idle": {
+      "mean": 169.45,
+      "std": 122.94,
+      "median": 149.95,
+      "p95": 366.3,
+      "count": 2854
+    },
+    "sensing": {
+      "mean": 147.85,
+      "std": 72.34,
+      "median": 152.6,
+      "p95": 266.1,
+      "count": 82
+    },
+    "wash": {
+      "mean": 138.12,
+      "std": 79.07,
+      "median": 121.6,
+      "p95": 293.5,
+      "count": 1383
+    },
+    "rinse": {
+      "mean": 150.82,
+      "std": 83.12,
+      "median": 138.45,
+      "p95": 314.7,
+      "count": 926
+    },
+    "spin": {
+      "mean": 502.06,
+      "std": 145.45,
+      "median": 461.95,
+      "p95": 811.0,
+      "count": 388
+    }
+  }
+}
