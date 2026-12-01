@@ -750,6 +750,7 @@
             <option value="live">📡 Live Rig Telemetry (Adaptive Sync)</option>
           </optgroup>
           <optgroup label="🧺 Real Wash Sessions">
+            <option value="preset_real_wash_cycle_2026_11_30_0535">🧺 30 Nov 2026, 05:35 AM (69m Full Wash, 826 pts)</option>
             <option value="preset_real_wash_cycle_2026_11_26_0618">🧺 26 Nov 2026, 06:18 AM (13m Short Wash, 162 pts)</option>
             <option value="preset_real_wash_cycle_2026_11_18_1046">🧺 18 Nov 2026, 10:46 AM (93m Full Wash, 1112 pts)</option>
             <option value="preset_real_wash_cycle_2026_11_17_0521">🧺 17 Nov 2026, 05:21 AM (90m Full Wash, 1071 pts)</option>
@@ -785,6 +786,7 @@
             </optgroup>
             <optgroup label="🧪 Testing & Bench Calibration">
             <option value="preset_test_wifi_test_log">🧪 Wi-Fi Telemetry Stream Test (132 pts)</option>
+            <option value="preset_test_wash_cycle_2026_11_30_0651">🧪 Test: wash_cycle_2026-11-30_0651.csv (132 pts)</option>
             <option value="preset_test_wash_cycle_2026_11_08_064806">🧪 Test: wash_cycle_2026-11-08_064806.csv (54 pts)</option>
             <option value="preset_test_wash_cycle_2026_11_08_063919">🧪 Test: wash_cycle_2026-11-08_063919.csv (102 pts)</option>
             <option value="preset_test_wash_cycle_2026_10_24_014313">🧪 Test: wash_cycle_2026-10-24_014313.csv (33 pts)</option>
@@ -1042,15 +1044,15 @@
 
   <div id="toast" class="toast-notification">Notification</div>
 
-  <script src="preset_sessions.js?v=59aefc01a5"></script>
+  <script src="preset_sessions.js?v=e4eab8b670"></script>
   <script>
     let LOADED_SESSIONS = Object.assign({}, PRESET_SESSIONS);
-    let activeSessionKey = 'preset_real_wash_cycle_2026_11_26_0618';
+    let activeSessionKey = 'preset_real_wash_cycle_2026_11_30_0535';
     if (!LOADED_SESSIONS[activeSessionKey]) {
       const _sessionKeys = Object.keys(LOADED_SESSIONS);
       activeSessionKey = _sessionKeys.length > 0 ? _sessionKeys[0] : '';
     }
-    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-11-26_0618') : 'wash_cycle_2026-11-26_0618';
+    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-11-30_0535') : 'wash_cycle_2026-11-30_0535';
     let ACTIVE_DATA = (LOADED_SESSIONS[activeSessionKey] && LOADED_SESSIONS[activeSessionKey].data) ? LOADED_SESSIONS[activeSessionKey].data : [];
 
     let currentMode = (activeSessionKey === '' && 'historic' === 'historic') ? 'live' : 'historic'; // 'live' or 'historic'
