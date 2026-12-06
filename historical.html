@@ -750,6 +750,8 @@
             <option value="live">📡 Live Rig Telemetry (Adaptive Sync)</option>
           </optgroup>
           <optgroup label="🧺 Real Wash Sessions">
+            <option value="preset_real_wash_cycle_2026_12_06_1408">🧺 06 Dec 2026, 02:08 PM (78m Full Wash, 930 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_05_0445">🧺 05 Dec 2026, 04:45 AM (104m Full Wash, 1242 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_03_0805">🧺 03 Dec 2026, 08:05 AM (54m Wash, 642 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_02_0655">🧺 02 Dec 2026, 06:55 AM (27m Wash, 318 pts)</option>
             <option value="preset_real_wash_cycle_2026_11_30_0535">🧺 30 Nov 2026, 05:35 AM (69m Full Wash, 826 pts)</option>
@@ -1046,15 +1048,15 @@
 
   <div id="toast" class="toast-notification">Notification</div>
 
-  <script src="preset_sessions.js?v=bdd4511c3b"></script>
+  <script src="preset_sessions.js?v=620b8d5042"></script>
   <script>
     let LOADED_SESSIONS = Object.assign({}, PRESET_SESSIONS);
-    let activeSessionKey = 'preset_real_wash_cycle_2026_12_03_0805';
+    let activeSessionKey = 'preset_real_wash_cycle_2026_12_06_1408';
     if (!LOADED_SESSIONS[activeSessionKey]) {
       const _sessionKeys = Object.keys(LOADED_SESSIONS);
       activeSessionKey = _sessionKeys.length > 0 ? _sessionKeys[0] : '';
     }
-    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-03_0805') : 'wash_cycle_2026-12-03_0805';
+    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-06_1408') : 'wash_cycle_2026-12-06_1408';
     let ACTIVE_DATA = (LOADED_SESSIONS[activeSessionKey] && LOADED_SESSIONS[activeSessionKey].data) ? LOADED_SESSIONS[activeSessionKey].data : [];
 
     let currentMode = (activeSessionKey === '' && 'historic' === 'historic') ? 'live' : 'historic'; // 'live' or 'historic'
