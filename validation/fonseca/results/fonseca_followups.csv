@@ -1,0 +1,11 @@
+followup,model,positive,n_pos,n_normal,false_alarms,auc,ci_lo,ci_hi,detected,scope,normal_min,fault_max
+F1 MIX40 baseline,mahalanobis,(normal),0,18,0.0,,,,,,,
+F1 MIX40 baseline,mahalanobis,Bearings,5,18,0.0,0.933,0.81,1.0,0.0,,,
+F1 MIX40 baseline,mahalanobis,Motor,6,18,0.0,0.37,0.15,0.64,0.0,,,
+F1 MIX40 baseline,iforest,(normal),0,18,1.0,,,,,,,
+F1 MIX40 baseline,iforest,Bearings,5,18,1.0,0.933,0.79,1.0,0.0,,,
+F1 MIX40 baseline,iforest,Motor,6,18,1.0,0.574,0.33,0.81,0.0,,,
+F2 kunft kwh,cycle summary,Heating,4,17,,1.0,1.0,1.0,,all,0.833,0.172
+F2 kunft kwh,cycle summary,Heating,4,10,,1.0,1.0,1.0,,Cotton 90,1.044,0.172
+F2 kunft heat_share,cycle summary,Heating,4,17,,1.0,1.0,1.0,,all,0.207,0.0
+F2 kunft heat_share,cycle summary,Heating,4,10,,1.0,1.0,1.0,,Cotton 90,0.223,0.0
