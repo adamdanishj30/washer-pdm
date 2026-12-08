@@ -1,21 +1,24 @@
 name: Autonomous Multimodal PdM Cloud Sync
 
 on:
-  schedule:
-    # Runs every 30 minutes in the cloud
-    - cron: '*/30 * * * *'
+  # No schedule here: this repo is the frozen hackathon release. The live
+  # 30-minute sync runs in washer-pdm, which has the Firebase secrets.
+  # Run it by hand from the Actions tab if this copy ever needs fresh data.
   workflow_dispatch:
     # Allows 1-tap manual trigger anytime from GitHub web or mobile app
+
+permissions:
+  contents: write
 
 jobs:
   cloud_sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Codebase
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
