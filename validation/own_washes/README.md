@@ -36,9 +36,9 @@ So on Adam's own washer the false-alarm rate is about 1 in 25 washes (95% upper 
 * **9 Nov 08:52** is 226 min long with 1.36 kWh, which is likely two washes merged into one session. Long cold washes use 0.06-0.16 kWh (median 0.12) and hot ones 0.29-0.55 kWh.
 * Before the gate, with both broken washes in the baseline, **neither broken wash raised an alarm**. Each one was in the other's training set and inflated the threshold. One bad wash in the baseline can blind the alarm, so data-quality gates must come before training.
 
-## Why "ranks high but no alarm" keeps happening
+## Score ceiling (corrected 10 Dec)
 
-The calibrated z is capped at the top of the healthy score table: u ≤ N/(N+1) with at most 4,000 points, so z ≤ 3.5. The threshold h is set 0.25 above the worst healthy wash, which lands at about 2.0-2.6. That leaves only about 1 z of headroom. A signal that is 100x normal still scores at most 3.5, so the broken-sensor washes cleared h by only 0.05-1.3. The same cap explains the bearing faults in the fault check: they ranked high (AUC 0.90) but never crossed h. A raw-score "out of range of every healthy wash" check would not have this ceiling. Changing `ml/calibration.py` is a MUST-STAY design change, so it is left for Adam to decide.
+The calibrated z is capped at about 3.5 (u ≤ N/(N+1), at most 4,000 points), so extreme washes such as the broken-sensor ones clear h by only 0.05-1.3. An earlier version of this note said the cap also explains the missed bearing alarms in the fault check. **That was wrong.** The bearing cycles score 0.45-1.25, well below the cap. A prototype without the cap changed nothing important (`validation/TAIL_CALIBRATION_CHECK.md`), so `ml/calibration.py` stays as it is.
 
 ## Limits
 
