@@ -67,3 +67,5 @@ python -m validation.fonseca.fonseca_followups  <work> <out>
 About 2 min for features and 15 min for the evaluation on 4 cores.
 
 Attribution: contains information derived from the SMART-PDM Appliance Dataset by T. Fonseca et al., licensed CC BY 4.0.
+
+See also `validation/own_washes/README.md` (9 Dec): all 27 of Adam's firmware-07 washes scored with this same setup.
