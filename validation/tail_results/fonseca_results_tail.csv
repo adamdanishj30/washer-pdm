@@ -1,0 +1,67 @@
+experiment,features,model,phase,positive,scope,n_pos,n_normal,false_alarms,auc,ci_lo,ci_hi,detected
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,(normal cycles),all,0,32,1,,,,
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,Bearings,all,6,32,1,0.875,0.74,0.98,0.0
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,Bearings,matched programme,5,18,1,0.922,0.78,1.0,0.0
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,Heating (box A),all,3,32,1,0.594,0.31,0.85,0.0
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,Motor,all,7,32,1,0.656,0.49,0.81,0.0
+"E1 naive (Indesit, both boxes)",vibration,mahalanobis,pooled,Motor,matched programme,6,18,1,0.62,0.38,0.83,0.0
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,(normal cycles),all,0,32,1,,,,
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,Bearings,all,6,32,1,0.891,0.77,0.98,0.0
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,Bearings,matched programme,5,18,1,0.911,0.76,1.0,0.0
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,Heating (box A),all,3,32,1,0.625,0.34,0.88,0.0
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,Motor,all,7,32,1,0.723,0.56,0.87,0.0
+"E1 naive (Indesit, both boxes)",vibration,iforest,pooled,Motor,matched programme,6,18,1,0.685,0.46,0.9,0.0
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,(normal cycles),all,0,32,1,,,,
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,Bearings,all,6,32,1,0.333,0.0,0.68,0.0
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,Bearings,matched programme,5,18,1,0.4,0.02,0.8,0.0
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,Heating (box A),all,3,32,1,0.0,0.0,0.0,0.0
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,Motor,all,7,32,1,0.045,0.0,0.13,0.0
+"E1 naive (Indesit, both boxes)",vibration,ocsvm,pooled,Motor,matched programme,6,18,1,0.074,0.0,0.23,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,(normal cycles),all,0,29,1,,,,
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,Bearings,all,6,29,1,0.868,0.72,0.98,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,Bearings,matched programme,5,16,1,0.912,0.76,1.0,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,Heating (box A),all,3,29,1,0.552,0.22,0.85,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,Motor,all,7,29,1,0.621,0.44,0.79,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,Motor,matched programme,6,16,1,0.573,0.33,0.79,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,healthy box B (Indesit),all,3,29,1,0.069,0.0,0.2,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,healthy box B (Indesit),matched programme,3,21,1,0.032,0.0,0.13,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,healthy box B (Samsung),all,7,29,1,0.749,0.55,0.91,0.0
+E2 box check (train Indesit box A),vibration,mahalanobis,pooled,healthy box B (kunft),all,4,29,1,0.75,0.59,0.9,0.0
+E3 same box (train Indesit box B),vibration,mahalanobis,pooled,(normal cycles),all,0,3,0,,,,
+E3 same box (train Indesit box B),vibration,mahalanobis,pooled,Bearings,all,6,3,0,1.0,1.0,1.0,6.0
+E3 same box (train Indesit box B),vibration,mahalanobis,pooled,Bearings,matched programme,5,2,0,1.0,1.0,1.0,5.0
+E3 same box (train Indesit box B),vibration,mahalanobis,pooled,Motor,all,7,3,0,1.0,1.0,1.0,7.0
+E3 same box (train Indesit box B),vibration,mahalanobis,pooled,Motor,matched programme,6,2,0,1.0,1.0,1.0,6.0
+E4 heater (kunft),power,mahalanobis,pooled,(normal cycles),all,0,17,0,,,,
+E4 heater (kunft),power,mahalanobis,pooled,Heating,all,4,17,0,0.0,0.0,0.0,0.0
+E4 heater (kunft),power,mahalanobis,pooled,Heating,matched programme,4,6,0,0.0,0.0,0.0,0.0
+E4 heater (kunft),power,mahalanobis,per-phase,(normal cycles),all,0,17,0,,,,
+E4 heater (kunft),power,mahalanobis,per-phase,Heating,all,4,17,0,0.471,0.24,0.71,0.0
+E4 heater (kunft),power,mahalanobis,per-phase,Heating,matched programme,4,6,0,0.708,0.33,1.0,0.0
+E4 heater (kunft),vibration,mahalanobis,pooled,(normal cycles),all,0,9,0,,,,
+E4 heater (kunft),vibration,mahalanobis,pooled,Heating,all,4,9,0,0.472,0.08,0.86,0.0
+E4 heater (kunft),vibration,mahalanobis,pooled,Heating,matched programme,4,4,0,0.625,0.19,1.0,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,(normal cycles),all,0,29,1,,,,
+E2 box check (train Indesit box A),vibration,iforest,pooled,Bearings,all,6,29,1,0.868,0.72,0.98,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,Bearings,matched programme,5,16,1,0.9,0.74,1.0,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,Heating (box A),all,3,29,1,0.586,0.26,0.86,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,Motor,all,7,29,1,0.69,0.51,0.86,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,Motor,matched programme,6,16,1,0.625,0.39,0.84,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,healthy box B (Indesit),all,3,29,1,0.034,0.0,0.14,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,healthy box B (Indesit),matched programme,3,21,1,0.0,0.0,0.0,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,healthy box B (Samsung),all,7,29,1,0.724,0.55,0.88,0.0
+E2 box check (train Indesit box A),vibration,iforest,pooled,healthy box B (kunft),all,4,29,1,0.655,0.47,0.84,0.0
+E3 same box (train Indesit box B),vibration,iforest,pooled,(normal cycles),all,0,3,0,,,,
+E3 same box (train Indesit box B),vibration,iforest,pooled,Bearings,all,6,3,0,1.0,1.0,1.0,6.0
+E3 same box (train Indesit box B),vibration,iforest,pooled,Bearings,matched programme,5,2,0,1.0,1.0,1.0,5.0
+E3 same box (train Indesit box B),vibration,iforest,pooled,Motor,all,7,3,0,1.0,1.0,1.0,7.0
+E3 same box (train Indesit box B),vibration,iforest,pooled,Motor,matched programme,6,2,0,1.0,1.0,1.0,6.0
+E4 heater (kunft),power,iforest,pooled,(normal cycles),all,0,17,0,,,,
+E4 heater (kunft),power,iforest,pooled,Heating,all,4,17,0,0.0,0.0,0.0,0.0
+E4 heater (kunft),power,iforest,pooled,Heating,matched programme,4,6,0,0.0,0.0,0.0,0.0
+E4 heater (kunft),power,iforest,per-phase,(normal cycles),all,0,17,0,,,,
+E4 heater (kunft),power,iforest,per-phase,Heating,all,4,17,0,0.059,0.0,0.18,0.0
+E4 heater (kunft),power,iforest,per-phase,Heating,matched programme,4,6,0,0.167,0.0,0.5,0.0
+E4 heater (kunft),vibration,iforest,pooled,(normal cycles),all,0,9,0,,,,
+E4 heater (kunft),vibration,iforest,pooled,Heating,all,4,9,0,0.472,0.08,0.86,1.0
+E4 heater (kunft),vibration,iforest,pooled,Heating,matched programme,4,4,0,0.688,0.25,1.0,1.0

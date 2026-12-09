@@ -1,0 +1,19 @@
+test,features,model,phase,role,washes,alarms,median_max_persistence,h_median
+clean washes,all,iforest,per-phase,normal,25,0,0.6219572776938014,1.8336317976954102
+clean washes,all,iforest,pooled,normal,25,1,0.8211466304449703,2.264454538433846
+clean washes,all,mahalanobis,per-phase,normal,25,1,0.48314986094984524,2.442933097887191
+clean washes,all,mahalanobis,pooled,normal,25,1,0.49186614090005426,2.6103003688706483
+clean washes,power,iforest,per-phase,normal,25,0,0.5740316060445324,1.3907787470949244
+clean washes,power,iforest,pooled,normal,25,1,0.9744509509141662,2.5965300197962713
+clean washes,power,mahalanobis,per-phase,normal,25,0,0.6364465416505242,1.2781450653723188
+clean washes,power,mahalanobis,pooled,normal,25,1,1.1924267228095302,2.652591858224689
+clean washes,vibration,iforest,pooled,normal,25,0,0.9307124531051632,1.7929574594325222
+clean washes,vibration,mahalanobis,pooled,normal,25,1,0.8317656587158673,2.43036942128478
+sensor check,all,iforest,pooled,normal,25,1,0.8211466304449703,2.264454538433846
+sensor check,all,iforest,pooled,test,2,2,2.915661942095279,2.237523542762222
+sensor check,all,mahalanobis,pooled,normal,25,1,0.49186614090005426,2.6103003688706483
+sensor check,all,mahalanobis,pooled,test,2,2,2.7933778812595036,2.618246876094329
+sensor check,vibration,iforest,pooled,normal,25,0,0.9307124531051632,1.7929574594325222
+sensor check,vibration,iforest,pooled,test,2,2,3.033921146285203,1.830234959699468
+sensor check,vibration,mahalanobis,pooled,normal,25,1,0.8317656587158673,2.43036942128478
+sensor check,vibration,mahalanobis,pooled,test,2,2,2.656755784909362,2.449111636234135
