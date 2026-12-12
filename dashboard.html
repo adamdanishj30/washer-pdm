@@ -750,7 +750,9 @@
             <option value="live">📡 Live Rig Telemetry (Adaptive Sync)</option>
           </optgroup>
           <optgroup label="🧺 Real Wash Sessions">
-            <option value="preset_real_wash_cycle_2026_12_07_063232">🧺 07 Dec 2026, 06:32 AM (76m Full Wash, 908 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_12_0640">🧺 12 Dec 2026, 06:40 AM (31m Wash, 374 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_12_0457">🧺 12 Dec 2026, 04:57 AM (64m Full Wash, 769 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_07_0632">🧺 07 Dec 2026, 06:32 AM (76m Full Wash, 908 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_06_1408">🧺 06 Dec 2026, 02:08 PM (78m Full Wash, 930 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_05_0445">🧺 05 Dec 2026, 04:45 AM (104m Full Wash, 1242 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_03_0805">🧺 03 Dec 2026, 08:05 AM (54m Wash, 642 pts)</option>
@@ -1050,15 +1052,15 @@
 
   <div id="toast" class="toast-notification">Notification</div>
 
-  <script src="preset_sessions.js?v=23d5ada423"></script>
+  <script src="preset_sessions.js?v=6ba770a515"></script>
   <script>
     let LOADED_SESSIONS = Object.assign({}, PRESET_SESSIONS);
-    let activeSessionKey = 'preset_real_wash_cycle_2026_12_07_063232';
+    let activeSessionKey = 'preset_real_wash_cycle_2026_12_12_0640';
     if (!LOADED_SESSIONS[activeSessionKey]) {
       const _sessionKeys = Object.keys(LOADED_SESSIONS);
       activeSessionKey = _sessionKeys.length > 0 ? _sessionKeys[0] : '';
     }
-    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-07_063232') : 'wash_cycle_2026-12-07_063232';
+    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-12_0640') : 'wash_cycle_2026-12-12_0640';
     let ACTIVE_DATA = (LOADED_SESSIONS[activeSessionKey] && LOADED_SESSIONS[activeSessionKey].data) ? LOADED_SESSIONS[activeSessionKey].data : [];
 
     let currentMode = (activeSessionKey === '' && 'live' === 'historic') ? 'live' : 'live'; // 'live' or 'historic'
