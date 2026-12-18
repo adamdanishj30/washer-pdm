@@ -1,0 +1,13 @@
+brand,label,box,vib_ok,power_ok
+Indesit,Bearings,B,6,0
+Indesit,Heating,A,3,3
+Indesit,Motor,B,7,0
+Indesit,Working,A,29,26
+Indesit,Working,B,3,2
+LG,Working,A,11,8
+Samsung,Working,B,7,6
+Samsung,Working,short,0,0
+kunft,Heating,A,4,4
+kunft,Working,A,5,14
+kunft,Working,B,4,1
+kunft,Working,C(amps-format),0,2
