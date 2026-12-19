@@ -750,6 +750,8 @@
             <option value="live">📡 Live Rig Telemetry (Adaptive Sync)</option>
           </optgroup>
           <optgroup label="🧺 Real Wash Sessions">
+            <option value="preset_real_wash_cycle_2026_12_18_064218">🧺 18 Dec 2026, 06:42 AM (74m Full Wash, 887 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_16_050332">🧺 16 Dec 2026, 05:03 AM (78m Full Wash, 931 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_14_0845">🧺 14 Dec 2026, 08:45 AM (48m Wash, 570 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_13_0613">🧺 13 Dec 2026, 06:13 AM (76m Full Wash, 911 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_12_0640">🧺 12 Dec 2026, 06:40 AM (31m Wash, 374 pts)</option>
@@ -795,6 +797,8 @@
             </optgroup>
             <optgroup label="🧪 Testing & Bench Calibration">
             <option value="preset_test_wifi_test_log">🧪 Wi-Fi Telemetry Stream Test (132 pts)</option>
+            <option value="preset_test_wash_cycle_2026_12_15_093856">🧪 Test: wash_cycle_2026-12-15_093856.csv (12 pts)</option>
+            <option value="preset_test_wash_cycle_2026_12_15_092623">🧪 Test: wash_cycle_2026-12-15_092623.csv (138 pts)</option>
             <option value="preset_test_wash_cycle_2026_11_30_065120">🧪 Test: wash_cycle_2026-11-30_065120.csv (132 pts)</option>
             <option value="preset_test_wash_cycle_2026_11_30_0651">🧪 Test: wash_cycle_2026-11-30_0651.csv (132 pts)</option>
             <option value="preset_test_wash_cycle_2026_11_08_064806">🧪 Test: wash_cycle_2026-11-08_064806.csv (54 pts)</option>
@@ -1054,15 +1058,15 @@
 
   <div id="toast" class="toast-notification">Notification</div>
 
-  <script src="preset_sessions.js?v=dfae091926"></script>
+  <script src="preset_sessions.js?v=e0e81cc828"></script>
   <script>
     let LOADED_SESSIONS = Object.assign({}, PRESET_SESSIONS);
-    let activeSessionKey = 'preset_real_wash_cycle_2026_12_14_0845';
+    let activeSessionKey = 'preset_real_wash_cycle_2026_12_18_064218';
     if (!LOADED_SESSIONS[activeSessionKey]) {
       const _sessionKeys = Object.keys(LOADED_SESSIONS);
       activeSessionKey = _sessionKeys.length > 0 ? _sessionKeys[0] : '';
     }
-    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-14_0845') : 'wash_cycle_2026-12-14_0845';
+    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-18_064218') : 'wash_cycle_2026-12-18_064218';
     let ACTIVE_DATA = (LOADED_SESSIONS[activeSessionKey] && LOADED_SESSIONS[activeSessionKey].data) ? LOADED_SESSIONS[activeSessionKey].data : [];
 
     let currentMode = (activeSessionKey === '' && 'live' === 'historic') ? 'live' : 'live'; // 'live' or 'historic'
