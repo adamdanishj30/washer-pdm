@@ -6,7 +6,7 @@
 > 🌐 **Live dashboard:** [https://washer-pdm.pages.dev](https://washer-pdm.pages.dev)
 > 📄 **Proposal:** [submission/Apex_PdM_Proposal.pdf](submission/Apex_PdM_Proposal.pdf)
 > 📊 **Pitch deck:** [submission/Apex_PdM_Pitch_Deck.pdf](submission/Apex_PdM_Pitch_Deck.pdf)
-> 📊 **Model evaluation:** [ml/models/loco_report.md](ml/models/loco_report.md)
+> 📊 **Model evaluation:** [ml/outputs/fw07_loco_2026-10-31/loco_report.md](ml/outputs/fw07_loco_2026-10-31/loco_report.md)
 
 **Team:** ADAM DANISH BIN JAMALUDIN, CHIK AMIR ASHRAF BIN AHMAD ADLAN (UiTM) · AITHISHWARAN A/L SHANKAR GANESH (UMPSA) · MANIKKAVASAGAN A/L SOMAIAH DEIVARAJAN (UKM) · MUHAMAD TOWA BIN MUHAMAD BUHARI (UPM)
 
@@ -51,9 +51,9 @@ Sensors ──► ESP32 (dual core) ──► Firebase RTDB ──► Live dashb
 | Data | 13 wash sessions, 9,114 training-ready rows (as of 21 Oct), 4 complete firmware-07 cycles | `data/real_sessions/` |
 | Vibration idle → spin | over 20× | firmware-07 cycles |
 | Drum frequency in final spin | ≈ 20 Hz (≈ 1,200 rpm) in all 4 firmware-07 cycles | `ml/models/cycle_signature_report.md` |
-| Nested leave-one-wash-out test | 0 of 8 healthy washes falsely flagged (95% upper bound 31%); simulated doubling of sound caught in 7 of 8; added vibration **not** detected | `ml/models/loco_report.md` |
+| Nested leave-one-wash-out test (31 Oct 2026, 9 healthy washes, 7,443 windows) | 2 of 9 healthy washes falsely flagged (95% upper bound 55%). Strongest simulated faults caught: bearing in 7 of 9, imbalance in 4 of 9, suspension in 4 of 9, power drag in 1 of 9 | `ml/outputs/fw07_loco_2026-10-31/loco_report.md` |
 
-**Limits, stated plainly:** the model test ran on 8 earlier washes in the older snapshot format (one 5 s snapshot, no phase labels), not on the 32-feature firmware-07 windows. Faults were simulated, not real. There is one test machine so far. The firmware-07 model needs at least 3 cycles of each wash type first.
+**Limits, stated plainly:** the test used 9 healthy washes from one machine, with no wash-phase labels. Faults were simulated, not real, and weaker ones were mostly missed. An earlier test on 8 washes in the older snapshot format is kept in `ml/models/loco_report.md`.
 
 ## 5. Impact: Planet · Energy Efficiency
 
