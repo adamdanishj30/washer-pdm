@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex PdM - Samsung Washer Live Rig &amp; Historical Diagnostics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
       --border-sub: rgba(255, 255, 255, 0.08);
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --text-dim: #6b7280;
+      --text-dim: #9099a8;
       --teal-accent: #00f0d2;
       --teal-glow: rgba(0, 240, 210, 0.25);
       --coral-accent: #fb923c;
@@ -49,7 +49,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      gap: 16px;
+      gap: 10px 16px;
+      flex-wrap: wrap;
     }
 
     .nav-brand-row {
@@ -79,10 +80,11 @@
     .nav-controls-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .mobile-status-tag {
+    .status-badge.mobile-status-tag {
       display: none;
     }
     .desktop-status-tag {
@@ -225,6 +227,20 @@
       align-items: center;
       animation: fadeIn 0.3s ease;
     }
+    /* Last-wash banner (rig off, showing the newest recorded wash) */
+    .last-wash-banner {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 10px 18px;
+      color: #bae6fd;
+      font-size: 12px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
     /* Inactivity Auto-Pause Alert Banner */
     .live-inactivity-banner {
       background: rgba(251, 146, 60, 0.12);
@@ -343,7 +359,8 @@
     .chart-legend-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 8px 16px;
       font-size: 11px;
       color: var(--text-muted);
     }
@@ -599,7 +616,7 @@
         justify-content: space-between;
         width: 100%;
       }
-      .mobile-status-tag {
+      .status-badge.mobile-status-tag {
         display: flex;
         padding: 4px 10px;
         font-size: 10.5px;
@@ -612,8 +629,8 @@
         gap: 8px;
       }
       .session-picker-box {
-        flex: 1;
-        width: 100%;
+        flex: 1 1 100%;
+        min-width: 0;
         display: flex;
         gap: 6px;
       }
@@ -629,14 +646,14 @@
         font-size: 11px;
       }
       .nav-controls-row .btn-header-action {
-        padding: 6px 10px;
-        font-size: 11px;
+        display: none;   /* "Download CSV" below does the same */
       }
 
       .main-container {
         padding: 10px 8px;
         gap: 10px;
       }
+      .last-wash-banner,
       .live-offline-banner,
       .live-inactivity-banner {
         flex-direction: column;
@@ -645,6 +662,7 @@
         padding: 8px 10px;
         font-size: 11px;
       }
+      .last-wash-banner button,
       .live-offline-banner button,
       .live-inactivity-banner button {
         width: 100%;
@@ -677,14 +695,20 @@
 
       .vibe-badges-container {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
         width: 100%;
         gap: 5px;
+      }
+      .vibe-badges-container .view-toggle-pill {
+        grid-column: 1 / -1;
+        justify-self: start;
       }
       .vibe-badges-container .axis-toggle-clean {
         justify-content: center;
         padding: 4px 6px;
         font-size: 10px;
+        flex-wrap: wrap;
+        min-width: 0;
       }
 
       .timeline-stats-container {
@@ -750,13 +774,13 @@
             <option value="live">📡 Live Rig Telemetry (Adaptive Sync)</option>
           </optgroup>
           <optgroup label="🧺 Real Wash Sessions">
-            <option value="preset_real_wash_cycle_2026_12_23_065105">🧺 23 Dec 2026, 06:51 AM (65m Full Wash, 780 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_22_110120">🧺 22 Dec 2026, 11:01 AM (102m Full Wash, 1222 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_21_075623">🧺 21 Dec 2026, 07:56 AM (85m Full Wash, 1020 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_20_074723">🧺 20 Dec 2026, 07:47 AM (74m Full Wash, 886 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_20_045920">🧺 20 Dec 2026, 04:59 AM (76m Full Wash, 904 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_18_064218">🧺 18 Dec 2026, 06:42 AM (74m Full Wash, 887 pts)</option>
-            <option value="preset_real_wash_cycle_2026_12_16_050332">🧺 16 Dec 2026, 05:03 AM (78m Full Wash, 931 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_23_0651">🧺 23 Dec 2026, 06:51 AM (65m Full Wash, 780 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_22_1101">🧺 22 Dec 2026, 11:01 AM (102m Full Wash, 1222 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_21_0756">🧺 21 Dec 2026, 07:56 AM (85m Full Wash, 1020 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_20_0747">🧺 20 Dec 2026, 07:47 AM (74m Full Wash, 886 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_20_0459">🧺 20 Dec 2026, 04:59 AM (76m Full Wash, 904 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_18_0642">🧺 18 Dec 2026, 06:42 AM (74m Full Wash, 887 pts)</option>
+            <option value="preset_real_wash_cycle_2026_12_16_0503">🧺 16 Dec 2026, 05:03 AM (78m Full Wash, 931 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_14_0845">🧺 14 Dec 2026, 08:45 AM (48m Wash, 570 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_13_0613">🧺 13 Dec 2026, 06:13 AM (76m Full Wash, 911 pts)</option>
             <option value="preset_real_wash_cycle_2026_12_12_0640">🧺 12 Dec 2026, 06:40 AM (31m Wash, 374 pts)</option>
@@ -864,9 +888,15 @@
     <div id="live-offline-banner" class="live-offline-banner" style="display: none;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; flex-shrink: 0;"></span>
-        <span><strong>Live Rig Offline:</strong> No active ESP32 sensor input. Displaying cached data.</span>
+        <span><strong>The rig is off.</strong> <span id="live-offline-detail">There are no live readings to show.</span></span>
       </div>
-      <button class="btn-dark-secondary" style="padding: 4px 12px; font-size: 11px;" onclick="switchToSession(activeSessionKey)">Switch to Historical Data</button>
+      <button class="btn-dark-secondary" style="padding: 4px 12px; font-size: 11px;" onclick="switchToSession(activeSessionKey)">Show a recorded wash</button>
+    </div>
+
+    <!-- Last-wash banner: index.html opens on the newest real wash while the rig is off -->
+    <div id="last-wash-banner" class="last-wash-banner" style="display: none;">
+      <span><strong id="last-wash-status">Checking whether the rig is on.</strong> <span id="last-wash-detail"></span></span>
+      <button class="btn-dark-secondary" id="btn-last-wash-live" style="padding: 4px 12px; font-size: 11px;" onclick="setViewMode('live')">Go to the live view</button>
     </div>
 
     <!-- Inactivity Auto-Pause Alert Banner (shown when tab is idle > 5 mins to protect quota) -->
@@ -913,10 +943,10 @@
             <span style="display:inline-flex; align-items:center; gap:3px;"><span style="width:8px; height:8px; background:rgba(0,240,210,0.35); border:1px solid #00f0d2; border-radius:2px;"></span><span style="font-size:10px; color:#00f0d2;">Spin</span></span>
           </span>
           <span class="legend-item-dot">
-            <span class="dot-indicator" style="background: var(--teal-accent);"></span> <span id="lbl-spline-vibe-title">|a|</span>: <strong id="spline-cur-vibe" style="color: var(--teal-accent); font-family: 'JetBrains Mono', monospace;">9.54</strong> m/s&sup2;
+            <span class="dot-indicator" style="background: var(--teal-accent);"></span> <span id="lbl-spline-vibe-title">|a|</span>: <strong id="spline-cur-vibe" style="color: var(--teal-accent); font-family: 'JetBrains Mono', monospace;">—</strong> m/s&sup2;
           </span>
           <span class="legend-item-dot">
-            <span class="dot-indicator" style="background: var(--coral-accent);"></span> Sound: <strong id="spline-cur-rms" style="color: var(--coral-accent); font-family: 'JetBrains Mono', monospace;">75.3</strong> RMS
+            <span class="dot-indicator" style="background: var(--coral-accent);"></span> Sound: <strong id="spline-cur-rms" style="color: var(--coral-accent); font-family: 'JetBrains Mono', monospace;">—</strong> RMS
           </span>
         </div>
       </div>
@@ -942,18 +972,18 @@
           </span>
           <span class="axis-toggle-clean" id="pill-tog-x" style="color: var(--teal-accent);" onclick="toggleAxis('x')">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal-accent);"></span>
-            <span id="lbl-pill-x">Ax:</span> <strong id="vibe-leg-x">-0.74</strong> m/s&sup2;
+            <span id="lbl-pill-x">Ax:</span> <strong id="vibe-leg-x">—</strong> m/s&sup2;
           </span>
           <span class="axis-toggle-clean" id="pill-tog-y" style="color: var(--coral-accent);" onclick="toggleAxis('y')">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--coral-accent);"></span>
-            <span id="lbl-pill-y">Ay:</span> <strong id="vibe-leg-y">+1.40</strong> m/s&sup2;
+            <span id="lbl-pill-y">Ay:</span> <strong id="vibe-leg-y">—</strong> m/s&sup2;
           </span>
           <span class="axis-toggle-clean" id="pill-tog-z" style="color: var(--purple-accent);" onclick="toggleAxis('z')">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--purple-accent);"></span>
-            <span id="lbl-pill-z">Az:</span> <strong id="vibe-leg-z">-9.40</strong> m/s&sup2;
+            <span id="lbl-pill-z">Az:</span> <strong id="vibe-leg-z">—</strong> m/s&sup2;
           </span>
           <span class="axis-toggle-clean" id="pill-tog-mag" style="color: #fff;">
-            <span id="lbl-pill-mag">|a|:</span> <strong id="head-vibe-mag">9.53</strong> m/s&sup2;
+            <span id="lbl-pill-mag">|a|:</span> <strong id="head-vibe-mag">—</strong> m/s&sup2;
           </span>
         </div>
       </div>
@@ -987,7 +1017,7 @@
             <span class="span-btn active" id="lbl-sync-mode" onclick="showToast('ℹ️ Adaptive sync: 10s during wash cycles, 60s idle heartbeat to conserve Firebase quota.')" style="cursor: pointer; padding: 3px 10px; font-size: 11px;">📡 60s Idle Heartbeat</span>
           </div>
           <span class="axis-toggle-clean" style="color: var(--teal-accent);">
-            Current: <strong id="timeline-head-rms">105.6</strong> RMS
+            Current: <strong id="timeline-head-rms">—</strong> RMS
           </span>
           <span class="axis-toggle-clean" style="color: var(--coral-accent);">
             State: <strong id="timeline-head-spike" title="Provisional: vibration std > 0.08 m/s² (same as firmware fallback); retune after first firmware-07 wash">—</strong>
@@ -1042,11 +1072,11 @@
           </span>
           <span class="axis-toggle-clean" style="color: #facc15;">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: #facc15;"></span>
-            Active: <strong id="energy-head-watts">0.0</strong> W
+            Active: <strong id="energy-head-watts">—</strong> W
           </span>
           <span class="axis-toggle-clean" style="color: var(--teal-accent);">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal-accent);"></span>
-            Energy (shown span): <strong id="energy-head-kwh">0.00</strong> kWh
+            Energy (shown span): <strong id="energy-head-kwh">—</strong> kWh
           </span>
         </div>
       </div>
@@ -1054,8 +1084,8 @@
         <canvas id="energy-canvas"></canvas>
       </div>
       <div class="energy-metrics-bar" style="display: flex; gap: 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-sub); font-size: 11px; color: var(--text-dim); flex-wrap: wrap;">
-        <span>Peak Power: <strong id="energy-stat-peak" style="color: var(--text-main); font-family: 'JetBrains Mono', monospace;">0 W</strong></span>
-        <span>Avg Active: <strong id="energy-stat-avg" style="color: var(--text-main); font-family: 'JetBrains Mono', monospace;">0 W</strong></span>
+        <span>Peak Power: <strong id="energy-stat-peak" style="color: var(--text-main); font-family: 'JetBrains Mono', monospace;">—</strong></span>
+        <span>Avg Active: <strong id="energy-stat-avg" style="color: var(--text-main); font-family: 'JetBrains Mono', monospace;">—</strong></span>
       </div>
     </div>
 
@@ -1063,15 +1093,26 @@
 
   <div id="toast" class="toast-notification">Notification</div>
 
-  <script src="preset_sessions.js?v=e2d0388708"></script>
+  <script src="preset_sessions.js?v=a583586ab1"></script>
   <script>
     let LOADED_SESSIONS = Object.assign({}, PRESET_SESSIONS);
-    let activeSessionKey = 'preset_real_wash_cycle_2026_12_23_065105';
+    let activeSessionKey = 'preset_real_wash_cycle_2026_12_23_0651';
     if (!LOADED_SESSIONS[activeSessionKey]) {
       const _sessionKeys = Object.keys(LOADED_SESSIONS);
       activeSessionKey = _sessionKeys.length > 0 ? _sessionKeys[0] : '';
     }
-    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-23_065105') : 'wash_cycle_2026-12-23_065105';
+    let activeSessionName = LOADED_SESSIONS[activeSessionKey] ? (LOADED_SESSIONS[activeSessionKey].name || 'wash_cycle_2026-12-23_0651') : 'wash_cycle_2026-12-23_0651';
+    // Readable name for titles and buttons: "Wash on 23 Dec 2026, 6:51 AM" instead of the file name
+    function sessionLabel(session) {
+      if (!session) return 'Recorded wash';
+      if (session.category === 'custom' || !session.displayName) return session.name;
+      const text = session.displayName
+        .replace(/^[^A-Za-z0-9]+/, '')
+        .replace(/\s*\([^()]*\)\s*$/, '')
+        .replace(', 0', ', ');
+      return (session.category === 'real' && /^\d/.test(text) && !text.includes('Wash')) ? `Wash on ${text}` : text;
+    }
+    let activeSessionLabel = sessionLabel(LOADED_SESSIONS[activeSessionKey]);
     let ACTIVE_DATA = (LOADED_SESSIONS[activeSessionKey] && LOADED_SESSIONS[activeSessionKey].data) ? LOADED_SESSIONS[activeSessionKey].data : [];
 
     let currentMode = (activeSessionKey === '' && 'historic' === 'historic') ? 'live' : 'historic'; // 'live' or 'historic'
@@ -1250,7 +1291,7 @@
       if (subTimeline && ACTIVE_DATA && ACTIVE_DATA.length > 0) {
         const durMin = ((ACTIVE_DATA[ACTIVE_DATA.length - 1][0] - ACTIVE_DATA[0][0]) / 60000).toFixed(1);
         if (sum.signature === 'No power data') {
-          subTimeline.innerText = `${durMin}-min run • No electrical power data tracked for this cycle • ${activeSessionName}`;
+          subTimeline.innerText = `${durMin}-min run • No electrical power data tracked for this cycle`;
         } else {
           const act = sum.active_min;
           const heat = sum.heater_min;
@@ -1258,7 +1299,7 @@
           const spins = sum.spin_blocks;
           const spinStr = `${spins} spin block${spins === 1 ? '' : 's'}`;
           const tailNote = (durMin - act >= 8) ? ' (~10 min idle tail)' : '';
-          subTimeline.innerText = `${act} min active · ${heatStr} · ${spinStr} • ${durMin} min recorded${tailNote} • ${activeSessionName}`;
+          subTimeline.innerText = `${act} min active · ${heatStr} · ${spinStr} • ${durMin} min recorded${tailNote}`;
         }
       }
 
@@ -1397,8 +1438,9 @@
 
     // Cadence constants (Section 3 Invariant: never poll faster than 5s per viewer)
     const POLL_ACTIVE_MS = 10000;   // 10s active sync when rig is washing
-    const POLL_IDLE_MS = 25000;     // 25s heartbeat poll when rig is idle
+    const POLL_IDLE_MS = 30000;     // 30s heartbeat poll when rig is idle
     const POLL_OFFLINE_MS = 30000;  // 30s backoff poll when rig is offline
+    const LAST_WASH_CHECK_MS = 60000; // 60s check for "is the rig on?" while the last wash is shown
     const WINDOW_FETCH_MS = 30000;  // 30s window batch fetch during active wash
     // Provisional vibration threshold to discriminate idle from running state.
     // Matches firmware fallback threshold (|a| std > 0.08 m/s²); retune after first firmware-07 wash.
@@ -1654,6 +1696,7 @@
 
       activeSessionKey = key;
       activeSessionName = session.name;
+      activeSessionLabel = sessionLabel(session);
       ACTIVE_DATA = session.data;
       currentIndex = 0;
 
@@ -1679,17 +1722,20 @@
 
     function setViewMode(mode) {
       currentMode = mode;
+      closeLastWash();
       const sel = document.getElementById('sel-session');
 
       if (currentMode === 'live') {
         if (sel) sel.value = 'live';
         wrapScrubber.style.display = 'none';
         btnPrimaryAction.innerText = isLivePaused ? 'Resume Live Stream' : 'Pause Live Stream';
-        btnSecondarySwitch.innerText = `Switch to Historical: ${activeSessionName}`;
+        btnSecondarySwitch.innerText = 'Show a recorded wash';
         titleTimeline.innerText = 'Live Rig Telemetry Stream';
         subTimeline.innerText = 'Real-time incoming telemetry stream from ESP32';
         lblCurrTime.innerText = isRigActive ? 'LIVE (10s)' : 'LIVE (Adaptive)';
         if (togLiveRate) togLiveRate.style.display = 'inline-flex';
+        if (LIVE_BUFFER.length > 0) applyRecord(LIVE_BUFFER[LIVE_BUFFER.length - 1], true);
+        else clearReadouts();
         updateRigStatusUI(isRigOnline);
         updateChartSubtitles();
         if (inactivityBanner && !isAfkFrozen) inactivityBanner.style.display = 'none';
@@ -1706,11 +1752,11 @@
         if (isPlaying) togglePlayPause();
         if (sel) sel.value = activeSessionKey;
         wrapScrubber.style.display = 'flex';
-        btnPrimaryAction.innerText = `Replay Run (${activeSessionName})`;
-        btnSecondarySwitch.innerText = 'Switch to Live Rig (Real-Time)';
+        btnPrimaryAction.innerText = 'Replay this wash';
+        btnSecondarySwitch.innerText = 'Go to the live view';
         const durMin = ((ACTIVE_DATA[ACTIVE_DATA.length - 1][0] - ACTIVE_DATA[0][0]) / 60000).toFixed(1);
-        titleTimeline.innerText = `${activeSessionName} Archive (${durMin} Mins)`;
-        subTimeline.innerText = `${durMin}-min continuous telemetry waveform • ${activeSessionName}`;
+        titleTimeline.innerText = activeSessionLabel;
+        subTimeline.innerText = `${durMin}-min continuous telemetry waveform`;
         if (timeSlider) timeSlider.max = ACTIVE_DATA.length - 1;
         updateRigStatusUI(false);
         updateChartSubtitles();
@@ -1774,24 +1820,30 @@
           if (lblCurrTime) lblCurrTime.innerText = 'LIVE (Offline)';
 
           if (offlineBanner) offlineBanner.style.display = 'flex';
+          const detail = document.getElementById('live-offline-detail');
+          if (detail) {
+            detail.innerText = LIVE_BUFFER.length > 1
+              ? `The charts show the last readings received, up to ${new Date(lastSeenT).toLocaleTimeString()}.`
+              : 'There are no live readings to show.';
+          }
         }
       } else {
         if (statusBadge) {
           statusBadge.className = 'status-badge desktop-status-tag';
           if (statusDot) statusDot.className = 'status-dot';
-          if (lblStatusText) lblStatusText.innerText = `${activeSessionName} Archive`;
+          if (lblStatusText) lblStatusText.innerText = 'Recorded wash';
         }
         if (statusBadgeMob) {
           statusBadgeMob.className = 'status-badge mobile-status-tag';
           if (statusDotMob) statusDotMob.className = 'status-dot';
-          const shortName = activeSessionName.length > 18 ? activeSessionName.slice(0, 15) + '...' : activeSessionName;
-          if (lblStatusTextMob) lblStatusTextMob.innerText = `${shortName} Archive`;
+          if (lblStatusTextMob) lblStatusTextMob.innerText = 'Recorded wash';
         }
         if (offlineBanner) offlineBanner.style.display = 'none';
       }
     }
 
     function recordUserActivity() {
+      lastActivityAt = Date.now();
       if (PAGE_DEFAULT_VIEW !== 'live' || currentMode !== 'live' || isAfkFrozen || isLivePaused) return;
       if (inactivityTimer) clearTimeout(inactivityTimer);
       inactivityTimer = setTimeout(() => {
@@ -1851,14 +1903,17 @@
 
     // Helper: Shared record converters (Tag 'w' for window, 'h' for heartbeat)
     // No vdf fallback anywhere (w.vdf is frequency in Hz, not vibration amplitude)
+    // A record without sound or acceleration is skipped, never filled with a typical value
+    function hasSensorReadings(o) {
+      return [o.ax, o.ay, o.az, o.rms].every(Number.isFinite);
+    }
+
     function windowToRecord(w) {
       const e = windowEpochMs(w);
       if (e === null) return null;
-      const ax = (typeof w.ax === 'number' && isFinite(w.ax)) ? w.ax : 0.0;
-      const ay = (typeof w.ay === 'number' && isFinite(w.ay)) ? w.ay : 0.0;
-      const az = (typeof w.az === 'number' && isFinite(w.az)) ? w.az : -9.81;
-      const rms = (typeof w.rms === 'number' && isFinite(w.rms)) ? w.rms : 120.0;
-      const pwr = (typeof w.pwr === 'number' && isFinite(w.pwr)) ? w.pwr : 0.0;
+      if (!hasSensorReadings(w)) return null;
+      const { ax, ay, az, rms } = w;
+      const pwr = Number.isFinite(w.pwr) ? w.pwr : null;
       const sm = (typeof w.sm === 'number' && isFinite(w.sm)) ? w.sm : null;
       const sx = (typeof w.sx === 'number' && isFinite(w.sx)) ? w.sx : null;
       const sy = (typeof w.sy === 'number' && isFinite(w.sy)) ? w.sy : null;
@@ -1868,12 +1923,9 @@
     }
 
     function liveToRecord(d, pointT) {
-      if (pointT === null) return null;
-      const ax = (typeof d.ax === 'number' && isFinite(d.ax)) ? d.ax : 0.0;
-      const ay = (typeof d.ay === 'number' && isFinite(d.ay)) ? d.ay : 0.0;
-      const az = (typeof d.az === 'number' && isFinite(d.az)) ? d.az : -9.81;
-      const rms = (typeof d.rms === 'number' && isFinite(d.rms)) ? d.rms : 120.0;
-      const pwr = (d.power !== undefined && d.power !== null) ? d.power : (d.pwr !== undefined ? d.pwr : 0.0);
+      if (pointT === null || !hasSensorReadings(d)) return null;
+      const { ax, ay, az, rms } = d;
+      const pwr = Number.isFinite(d.power) ? d.power : (Number.isFinite(d.pwr) ? d.pwr : null);
       const vibStd = (d.vib_std !== undefined && d.vib_std !== null) ? d.vib_std : Math.abs(Math.sqrt(ax*ax + ay*ay + az*az) - 9.81);
       return [pointT, ax, ay, az, rms, pwr, vibStd, 'h'];
     }
@@ -2111,8 +2163,68 @@
     });
 
     function setLiveSyncRate(rate) {
-      showToast('⚡ Live sync: Adaptive streaming (10s active / 25s idle) with AFK freeze protection.');
+      showToast('⚡ Live sync: Adaptive streaming (10s active / 30s idle) with AFK freeze protection.');
     }
+
+    // Idle firmware-07 packets come every 60 s, washing ones every few seconds
+    function isFreshPacket(d) {
+      const maxAgeMs = (d.schema >= 3 && d.active === false) ? 75000 : 25000;
+      return Date.now() - d.ts < maxAgeMs;
+    }
+
+    // =========================================================================
+    // Opening view of index.html: the newest real wash, with a background check
+    // that moves to the live view when the rig turns out to be on.
+    // =========================================================================
+    const lastWashBanner = document.getElementById('last-wash-banner');
+    let lastWashKey = null;          // set while the opening view is showing
+    let visitorTookOver = false;     // the visitor clicked or replayed something: never move them
+    let lastWashTimer = null;
+    let lastActivityAt = Date.now();
+
+    function openLastWash() {
+      const key = Object.keys(LOADED_SESSIONS).find(k => LOADED_SESSIONS[k].category === 'real');
+      if (!key) {
+        setViewMode('live');
+        return;
+      }
+      switchToSession(key);
+      lastWashKey = key;
+      const min = Math.round((ACTIVE_DATA[ACTIVE_DATA.length - 1][0] - ACTIVE_DATA[0][0]) / 60000);
+      document.getElementById('last-wash-detail').innerText = `This is the last recorded wash: ${activeSessionLabel.replace('Wash on ', '')}, ${min} minutes.`;
+      lastWashBanner.style.display = 'flex';
+      checkRigFromLastWash();
+    }
+
+    function closeLastWash() {
+      lastWashKey = null;
+      clearTimeout(lastWashTimer);
+      if (lastWashBanner) lastWashBanner.style.display = 'none';
+    }
+
+    async function checkRigFromLastWash() {
+      if (lastWashKey === null) return;
+      if (!document.hidden && Date.now() - lastActivityAt < INACTIVITY_TIMEOUT_MS) {
+        let online = false;
+        try {
+          const d = await (await fetchLiveResponse()).json();
+          online = !!d && liveEpochMs(d) !== null && isFreshPacket(d);
+        } catch (_) { /* no answer counts as off */ }
+        if (lastWashKey === null) return;
+        if (online && !visitorTookOver) {
+          setViewMode('live');
+          showToast('The rig is on. Showing the live view.');
+          return;
+        }
+        document.getElementById('last-wash-status').innerText = online ? 'The rig is on now.' : 'The rig is off right now.';
+      }
+      clearTimeout(lastWashTimer);
+      lastWashTimer = setTimeout(checkRigFromLastWash, LAST_WASH_CHECK_MS);
+    }
+
+    ['click', 'input', 'change'].forEach(evt => {
+      document.addEventListener(evt, () => { visitorTookOver = true; }, { capture: true });
+    });
 
     async function pollOnce(myGen) {
       // Hard page-level guard against historical mode or inactive states running live controller
@@ -2135,8 +2247,7 @@
         if (myGen !== generation) return;
 
         if (d && (d.cnt !== undefined || d.uptime !== undefined || d.ts !== undefined)) {
-          const maxAgeMs = (d.schema >= 3 && d.active === false) ? 75000 : 25000;
-          const isFreshByTs = d.ts ? (Date.now() - d.ts < maxAgeMs) : true;
+          const isFreshByTs = d.ts ? isFreshPacket(d) : true;
           const pointT = liveEpochMs(d);
 
           const hasIncremented = (lastLivePacketCnt !== null && d.cnt !== undefined && d.cnt !== lastLivePacketCnt) ||
@@ -2217,8 +2328,14 @@
       }
 
       updateRigStatusUI(isRigOnline);
+      if (LIVE_BUFFER.length < 2) {   // keep "rig is off" / "waiting" on the empty charts current
+        drawSpline();
+        drawXyz();
+        drawArea();
+        drawEnergy();
+      }
 
-      // Reschedule next poll: 30s offline, 10s active, 25s idle (Section 3 Invariant: never < 5000ms)
+      // Reschedule next poll: 30s offline, 10s active, 30s idle (Section 3 Invariant: never < 5000ms)
       if (myGen === generation && currentMode === 'live' && !isAfkFrozen && !isLivePaused && !document.hidden && PAGE_DEFAULT_VIEW === 'live') {
         const delay = !isRigOnline ? POLL_OFFLINE_MS : (isRigActive ? POLL_ACTIVE_MS : POLL_IDLE_MS);
         if (pollTimer) clearTimeout(pollTimer);
@@ -2305,6 +2422,23 @@
       }
     }
 
+    // Live view with nothing received yet: say so instead of drawing a trace
+    function drawNoReadings(ctx, w, h, dpr) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.font = `600 ${12 * dpr}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(isRigOnline ? 'Waiting for live readings' : 'The rig is off, so there are no live readings', w / 2, h / 2);
+      ctx.textAlign = 'left';
+    }
+
+    function clearReadouts() {
+      for (const el of [timelineHeadRms, timelineHeadSpike, headVibeMag, vibeLegX, vibeLegY, vibeLegZ,
+                        document.getElementById('spline-cur-vibe'), document.getElementById('spline-cur-rms'),
+                        document.getElementById('vib-dom-freq')]) {
+        if (el) el.innerText = '—';
+      }
+    }
+
     // Canvas 1: Dual-Modality Waveform (Responsive gutters & crisp labels)
     function drawSpline() {
       const w = splineCvs.width;
@@ -2325,10 +2459,11 @@
       const isFull = (currentMode === 'historic' && chartSpanMode.spline === 'full');
 
       if (currentMode === 'live') {
-        points = LIVE_BUFFER.length > 1 ? LIVE_BUFFER : [
-          [0, -0.74, 1.40, -9.40, 105.6],
-          [2000, -0.74, 1.40, -9.40, 105.6]
-        ];
+        if (LIVE_BUFFER.length < 2) {
+          drawNoReadings(splineCtx, w, h, dpr);
+          return;
+        }
+        points = LIVE_BUFFER;
         curRelIdx = points.length - 1;
       } else if (isFull) {
         points = ACTIVE_DATA;
@@ -2692,10 +2827,11 @@
       const isFull = (currentMode === 'historic' && chartSpanMode.xyz === 'full');
 
       if (currentMode === 'live') {
-        points = LIVE_BUFFER.length > 1 ? LIVE_BUFFER : [
-          [0, -0.74, 1.40, -9.40, 105.6],
-          [2000, -0.74, 1.40, -9.40, 105.6]
-        ];
+        if (LIVE_BUFFER.length < 2) {
+          drawNoReadings(xyzCtx, w, h, dpr);
+          return;
+        }
+        points = LIVE_BUFFER;
         curRelIdx = points.length - 1;
       } else if (isFull) {
         points = ACTIVE_DATA;
@@ -3048,10 +3184,11 @@
       let dataSeries;
       let curPointIdx = 0;
       if (currentMode === 'live') {
-        dataSeries = LIVE_BUFFER.length > 1 ? LIVE_BUFFER : [
-          [0, -0.74, 1.40, -9.40, 105.6],
-          [2000, -0.74, 1.40, -9.40, 105.6]
-        ];
+        if (LIVE_BUFFER.length < 2) {
+          drawNoReadings(areaCtx, w, h, dpr);
+          return;
+        }
+        dataSeries = LIVE_BUFFER;
         curPointIdx = dataSeries.length - 1;
       } else {
         dataSeries = ACTIVE_DATA;
@@ -3269,10 +3406,14 @@
       let curPointIdx = 0;
 
       if (currentMode === 'live') {
-        dataSeries = LIVE_BUFFER.length > 0 ? LIVE_BUFFER : [
-          [0, -0.74, 1.40, -9.40, 105.6, 0.0],
-          [2000, -0.74, 1.40, -9.40, 105.6, 0.0]
-        ];
+        if (LIVE_BUFFER.length < 2) {
+          drawNoReadings(energyCtx, w, h, dpr);
+          for (const id of ['energy-head-watts', 'energy-head-kwh', 'energy-stat-peak', 'energy-stat-avg']) {
+            document.getElementById(id).innerText = '—';
+          }
+          return;
+        }
+        dataSeries = LIVE_BUFFER;
         curPointIdx = dataSeries.length - 1;
       } else {
         dataSeries = ACTIVE_DATA;
@@ -3505,7 +3646,7 @@
 
     function togglePlayPause() {
       isPlaying = !isPlaying;
-      btnPrimaryAction.innerText = isPlaying ? `Pause (${activeSessionName})` : `Replay Run (${activeSessionName})`;
+      btnPrimaryAction.innerText = isPlaying ? 'Pause the replay' : 'Replay this wash';
       if (isPlaying) {
         playInterval = setInterval(() => {
           currentIndex++;
@@ -3722,8 +3863,11 @@
       let csv = 'timestamp_ms,accel_x,accel_y,accel_z,audio_rms,power_w\n';
       let exportName = 'telemetry.csv';
       if (currentMode === 'live') {
-        const src = LIVE_BUFFER.length > 0 ? LIVE_BUFFER : [[Date.now(), -0.74, 1.40, -9.40, 105.6, 0.0]];
-        src.forEach(r => {
+        if (LIVE_BUFFER.length === 0) {
+          showToast('There are no live readings to export yet.');
+          return;
+        }
+        LIVE_BUFFER.forEach(r => {
           const p = (r.length >= 6 && r[5] !== null && r[5] !== undefined) ? r[5] : 0.0;
           csv += `${r[0]},${r[1]},${r[2]},${r[3]},${r[4]},${p.toFixed(1)}\n`;
         });
@@ -3759,6 +3903,10 @@
     });
 
     // Initial boot setup
+    function openDefaultView() {
+      if (PAGE_DEFAULT_VIEW === 'live') openLastWash();
+      else setViewMode('historic');
+    }
     const initialSessionParam = urlParams.get('session');
     if (initialSessionParam && LOADED_SESSIONS[initialSessionParam]) {
       switchToSession(initialSessionParam);
@@ -3767,10 +3915,10 @@
       if (foundKey) {
         switchToSession(foundKey);
       } else {
-        setViewMode('historic');
+        openDefaultView();
       }
     } else {
-      setViewMode('historic');
+      openDefaultView();
     }
     window.addEventListener('load', () => {
       resizeCanvases();
