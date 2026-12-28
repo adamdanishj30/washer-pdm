@@ -5,8 +5,7 @@ Predictive Maintenance (PdM) SideProject
 Autonomous Cloud-to-Cloud Bridge:
 1. Queries Google Firebase Realtime Database for live ESP32 telemetry (Vibration, Sound, Tapo Power).
 2. Queries Samsung SmartThings REST API for washer cycle phase (washerJobState), RPM, water level, and timing.
-3. Automatically computes load class and estimated laundry weight (kg) from initial dry-tumble power.
-4. Generates unified 13-column CSV datasets directly in data/ and updates the web dashboard.
+3. Saves each finished session to data/ through session_export.py (all firmware-07 columns) and updates the web dashboard.
 
 Can run locally, as a background daemon, or inside GitHub Actions / Cloud Cron.
 
@@ -18,7 +17,6 @@ import os
 import sys
 import time
 import json
-import math
 import argparse
 import urllib.request
 import urllib.error
@@ -46,11 +44,9 @@ from firmware.smartthings_client import (
     get_valid_smartthings_token,
     query_smartthings,
     get_smartthings_status,
-    push_phase_to_firebase,
-    fetch_session_phase_timeline,
-    estimate_point_phase_fallback,
-    compute_weight_and_class
+    push_phase_to_firebase
 )
+from firmware.session_export import batches_to_rows, export_session_to_csv
 
 def query_firebase(path: str):
     url = f"{FIREBASE_HOST}/{path.lstrip('/')}"
@@ -64,100 +60,11 @@ def query_firebase(path: str):
     except Exception as e:
         return None
 
-def format_session_filename(session_id: str, first_timestamp_ms=None) -> str:
-    """Generate clean, standardized filename: wash_cycle_YYYY-MM-DD_HHMM.csv"""
-    if session_id.startswith("wash_202"):
-        clean_id = session_id.replace("wash_", "")
-        for fmt in ("%Y-%m-%d_%H%M%S", "%Y-%m-%d_%H%M", "%Y%m%d_%H%M%S", "%Y%m%d_%H%M"):
-            try:
-                sample_len = len(datetime.now().strftime(fmt))
-                dt = datetime.strptime(clean_id[:sample_len], fmt)
-                return f"wash_cycle_{dt.strftime('%Y-%m-%d_%H%M')}.csv"
-            except Exception:
-                pass
-        return f"wash_cycle_{clean_id}.csv"
-
-    if first_timestamp_ms and first_timestamp_ms > 1700000000000:
-        dt = datetime.fromtimestamp(first_timestamp_ms / 1000.0)
-        return f"wash_cycle_{dt.strftime('%Y-%m-%d_%H%M')}.csv"
-
-    now = datetime.now()
-    clean_id = session_id.replace("wash_", "")
-    return f"wash_cycle_{now.strftime('%Y-%m-%d')}_{clean_id}.csv"
-
 def sync_completed_session(session_id: str, raw_batches: list, st_info: dict = None):
-    """Compiles a validated unified CSV dataset into data/ and triggers dashboard rebuild."""
-    if not raw_batches:
+    """Saves one finished session to data/ and rebuilds the dashboards."""
+    target_csv = export_session_to_csv(session_id, raw_batches, st_info=st_info)
+    if not target_csv:
         return None
-
-    real_dir = DATA_DIR / "real_sessions"
-    test_dir = DATA_DIR / "testing_data"
-    real_dir.mkdir(parents=True, exist_ok=True)
-    test_dir.mkdir(parents=True, exist_ok=True)
-
-    load_class, est_kg = compute_weight_and_class(raw_batches, st_info)
-
-    first_ts = None
-    for b in raw_batches:
-        ts_val = b.get("ts")
-        if isinstance(ts_val, (int, float)) and ts_val > 1700000000000:
-            first_ts = ts_val
-            break
-
-    # Clean filename & route
-    filename = format_session_filename(session_id, first_ts)
-    is_test = len(raw_batches) < 150 or "test" in filename.lower() or session_id == "wash_1009" or filename == "wash_cycle_2026-10-12_0800.csv"
-    target_dir = test_dir if is_test else real_dir
-    target_csv = target_dir / filename
-
-    print(f"\n>>> Compiling session '{session_id}' -> {target_csv.relative_to(BASE_DIR)}")
-    print(f"    Load Classification: {load_class} (~{est_kg} kg)")
-
-    # Acoustic scale rectification
-    rms_vals = [float(b.get("rms", 0.0)) for b in raw_batches if b.get("rms") is not None]
-    median_rms = sorted(rms_vals)[len(rms_vals)//2] if rms_vals else 0.0
-    scale_factor = (256000.0 / 16384.0) if median_rms > 1200.0 else 1.0
-
-    # Retrieve recorded phase timeline from Firebase
-    phase_timeline = fetch_session_phase_timeline(session_id)
-
-    total_duration_ms = (raw_batches[-1].get("t", 0) - raw_batches[0].get("t", 0)) if raw_batches else 0
-    last_phase = "weightSensing"
-
-    with open(target_csv, "w", encoding="utf-8") as f:
-        # Standard 8-column schema
-        f.write("timestamp_ms,accel_x,accel_y,accel_z,audio_rms,power_w,phase,load_class\n")
-        for b in raw_batches:
-            t = b.get("t", 0)
-            ax = float(b.get("ax", 0.0))
-            ay = float(b.get("ay", 0.0))
-            az = float(b.get("az", 0.0))
-            raw_rms = float(b.get("rms", 0.0))
-            clean_rms = round(raw_rms / scale_factor, 1)
-            pwr = float(b.get("pwr") if b.get("pwr") is not None else b.get("power", 0.0))
-            vibe_mag = math.sqrt(ax * ax + ay * ay + az * az)
-            
-            row_epoch = b.get("ts")
-            if not row_epoch and first_ts and first_ts > 1700000000000:
-                row_epoch = first_ts + t
-
-            matched_phase = None
-            if phase_timeline and row_epoch:
-                valid_checks = [c for c in phase_timeline if c["ts"] <= (row_epoch + 15000)]
-                if valid_checks:
-                    matched_phase = valid_checks[-1]["phase"]
-
-            if not matched_phase or matched_phase == "none":
-                matched_phase = estimate_point_phase_fallback(
-                    pwr, vibe_mag, clean_rms, t,
-                    total_duration_ms=total_duration_ms,
-                    last_phase=last_phase
-                )
-
-            if matched_phase and matched_phase != "none":
-                last_phase = matched_phase
-
-            f.write(f"{t},{ax:.2f},{ay:.2f},{az:.2f},{clean_rms:.1f},{pwr:.1f},{matched_phase},{load_class}\n")
 
     # Update sync history
     sync_hist = {}
@@ -172,8 +79,6 @@ def sync_completed_session(session_id: str, raw_batches: list, st_info: dict = N
         "completed": True,
         "file": target_csv.name,
         "points": len(raw_batches),
-        "load_class": load_class,
-        "estimated_weight_kg": est_kg,
         "synced_at": datetime.now().isoformat()
     }
     with open(SYNC_HISTORY_FILE, "w", encoding="utf-8") as f:
@@ -227,10 +132,7 @@ def run_sync_iteration():
         if state == "IDLE" and (st_phase in ("finish", "none") or uptime > 600):
             batches_raw = query_firebase(f"sessions/{session_id}.json")
             if batches_raw:
-                if isinstance(batches_raw, list):
-                    batches = [b for b in batches_raw if b is not None]
-                else:
-                    batches = [b for k, b in sorted(batches_raw.items(), key=lambda x: int(x[0]) if x[0].isdigit() else 0) if b is not None]
+                batches = batches_to_rows(batches_raw)
 
                 if len(batches) > 10:
                     sync_completed_session(session_id, batches, st)

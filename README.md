@@ -97,4 +97,4 @@ py ml/train_unsupervised_pdm.py
 py ml/predict_pdm.py --file data/real_sessions/<cycle>.csv
 ```
 
-Tests: `py ml/tests/test_dsp_parity.py`, `py -m pytest ml/tests/test_sensor_gate.py`, `py ml/tests/test_pipeline_synthetic.py`, `py firmware/tests/test_session_export.py`, `py firmware/tests/test_daemon_offline.py`.
+Tests: `py ml/tests/test_dsp_parity.py`, `py -m pytest ml/tests/test_sensor_gate.py`, `py ml/tests/test_pipeline_synthetic.py`, `py firmware/tests/test_session_export.py`, `py -m pytest firmware/tests/test_cloud_downloader.py`, `py firmware/tests/test_daemon_offline.py`.
