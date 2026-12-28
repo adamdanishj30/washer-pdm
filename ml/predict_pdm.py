@@ -4,7 +4,9 @@ Score wash cycles with the trained detector and print an honest report.
 
 Outputs for a cycle
 -------------------
-* CYCLE DECISION   NORMAL / ABNORMAL  (persistence statistic vs threshold h)
+* CYCLE DECISION   NORMAL / ABNORMAL  (persistence statistic vs threshold h),
+  or SENSOR PROBLEM when over half the accelerometer readings are impossible
+  (ml/sensor_gate.py): such a wash is not scored at all.
 * Baseline percentile of each 5 s window and its traffic-light band
   (green < 95th pct, amber 95-99.5, red >= 99.5 of held-out healthy windows)
 * Acoustic / vibration / power INDICATORS: where a deviation sits.
@@ -43,6 +45,7 @@ if str(BASE_DIR) not in sys.path:
 from ml.fault_injection import FAULTS, inject  # noqa: E402
 from ml.feature_fusion import REAL_SESSIONS_DIR, compute_features, load_sessions, resolve_phases  # noqa: E402
 from ml.pipeline import PdmPipeline  # noqa: E402
+from ml.sensor_gate import apply_gate  # noqa: E402
 
 ARTIFACT = BASE_DIR / "ml" / "models" / "pdm_detector.joblib"
 OUT_DIR = BASE_DIR / "ml" / "outputs"
@@ -61,8 +64,18 @@ class PdmPredictor:
         self.pipe: PdmPipeline = obj["pipeline"]
 
     def score_frame(self, raw: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Dict]]:
-        scored = self.pipe.score(compute_features(raw, self.pipe.spec.schema))
-        return scored, {s: self.pipe.summarize(g) for s, g in scored.groupby("session")}
+        if self.pipe.spec.schema != "windowed":
+            scored = self.pipe.score(compute_features(raw, self.pipe.spec.schema))
+            return scored, {s: self.pipe.summarize(g) for s, g in scored.groupby("session")}
+        good, gate = apply_gate(raw)
+        summ = {s: {"cycle_decision": "SENSOR PROBLEM", "pct_windows_dropped": round(100 * gate.bad_share[s], 1)}
+                for s in gate.unusable}
+        if good.empty:
+            return good, summ
+        scored = self.pipe.score(compute_features(good, self.pipe.spec.schema))
+        for s, g in scored.groupby("session"):
+            summ[s] = {**self.pipe.summarize(g), "pct_windows_dropped": round(100 * gate.bad_share[s], 1)}
+        return scored, summ
 
     def score_file(self, path: Path) -> Tuple[pd.DataFrame, Dict]:
         scored, summ = self.score_frame(load_sessions([path]))
@@ -74,6 +87,9 @@ class PdmPredictor:
 # =============================================================================
 def plain_language(s: Dict) -> str:
     """One sentence a facility manager can act on."""
+    if s["cycle_decision"] == "SENSOR PROBLEM":
+        return (f"SENSOR PROBLEM: {s['pct_windows_dropped']}% of the accelerometer readings are impossible, so "
+                f"this wash was not scored. Check the sensor and its wiring; this says nothing about the machine.")
     if s["cycle_decision"] == "ABNORMAL":
         trig = [t for t in s["triggered_by"] if t != "overall"]
         where = trig[0] if trig else max(("acoustic", "vibration", "power"), key=lambda g: s.get(f"{g}_indicator_p95", -1))
@@ -89,11 +105,17 @@ def print_report(name: str, s: Dict, pipe: PdmPipeline) -> None:
     print("\n" + "=" * 78)
     print(f" CYCLE REPORT: {name}")
     print("=" * 78)
+    if s["cycle_decision"] == "SENSOR PROBLEM":
+        print(f" Summary             : {plain_language(s)}")
+        print("=" * 78)
+        return
     print(f" Decision            : {s['cycle_decision']}"
           + (f"  (triggered by: {', '.join(s['triggered_by'])})" if s['triggered_by'] else ""))
     print(f" Persistence vs h    : overall {s['max_persistence']}/{s['threshold_h']}"
           + "".join(f" | {g} {s[f'{g}_max_persistence']}/{s[f'{g}_threshold_h']}"
                     for g in ("acoustic", "vibration", "power") if f"{g}_max_persistence" in s))
+    if s.get("pct_windows_dropped"):
+        print(f" Sensor check        : {s['pct_windows_dropped']}% of windows dropped (impossible accelerometer reading)")
     print(f" Windows             : {s['windows']}  | amber {s['pct_windows_amber']}%  | red {s['pct_windows_red']}%")
     print(f" Baseline percentile : median {s['median_baseline_pct']}, 95th {s['p95_baseline_pct']} "
           f"(100 = more unusual than every held-out healthy window)")
@@ -127,7 +149,10 @@ def main() -> None:
         print("\nNOTE: these cycles were used for training -> optimistic. See ml/models/loco_report.md.\n")
         print(f"{'cycle':<36} {'decision':<9} {'max persist':>11} {'red %':>6} {'amber %':>8} "
               f"{'acoustic p95':>12} {'vibration p95':>13}")
-        for sid, s in summ.items():
+        for sid, s in sorted(summ.items()):
+            if s["cycle_decision"] == "SENSOR PROBLEM":
+                print(f"{sid:<36} SENSOR PROBLEM ({s['pct_windows_dropped']}% of windows bad, not scored)")
+                continue
             print(f"{sid:<36} {s['cycle_decision']:<9} {s['max_persistence']:>11} {s['pct_windows_red']:>6} "
                   f"{s['pct_windows_amber']:>8} {s.get('acoustic_indicator_p95', '-'):>12} "
                   f"{s.get('vibration_indicator_p95', '-'):>13}")

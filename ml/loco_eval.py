@@ -78,13 +78,14 @@ def _outer_fold(raw: pd.DataFrame, test_sid: str, model: str, schema: str,
             alarm, _ = pipe.alarm_series(fs)
             pre = int(np.flatnonzero(alarm[:onset])[0]) if alarm[:onset].any() else -1
             post_idx = np.flatnonzero(alarm[onset:])
+            rows = fs["row"].to_numpy()               # original window numbers: the sensor check leaves gaps
             detected = len(post_idx) > 0
             fold["faults"].append({
                 "kind": kind, "severity": sev,
                 "alarm_before_onset": pre >= 0,
                 "detected": bool(detected),
                 "clean_detect": bool(detected and pre < 0),
-                "delay_min": float(post_idx[0] * WINDOW_S / 60.0) if detected else None,
+                "delay_min": float((rows[onset + post_idx[0]] - rows[onset]) * WINDOW_S / 60.0) if detected else None,
                 "post_red": float((fs["band"].to_numpy()[onset:] == "red").mean()),
             })
     return fold
