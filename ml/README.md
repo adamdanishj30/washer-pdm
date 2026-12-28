@@ -20,6 +20,7 @@ There are no fault labels (the machine is a working household appliance), so the
 | File | Role |
 |---|---|
 | `feature_fusion.py` | Load cycles, detect schema (legacy vs windowed), resolve phases, compute features. **No fitting, no files written** (v2's `fit()` leaked test data into its normalisation). |
+| `sensor_gate.py` | Firmware-07 only: drops windows whose accelerometer reading is impossible (wrong size, or swapped axes) and leaves out washes where over half are bad. Runs before training and before scoring. |
 | `detectors.py` | The three one-class models + `PhaseConditioned` wrapper. All return "larger = more unusual". |
 | `calibration.py` | Out-of-fold percentiles, traffic-light bands, the persistence statistic (slow EWMA), thresholds. |
 | `pipeline.py` | `PdmPipeline`: fit (with inner leave-one-cycle-out calibration), score, cycle summary, indicators. |
@@ -29,7 +30,7 @@ There are no fault labels (the machine is a working household appliance), so the
 | `predict_pdm.py` | Score a cycle (or all), print the report, write per-window CSV to `outputs/`. |
 | `dsp_features.py` | Python twin of the firmware DSP (bit-for-bit within float precision). |
 | `waveform_fault_study.py` | Adds modelled spall impacts to **recorded audio clips** and measures how each firmware feature moves. |
-| `tests/` | `test_dsp_parity.py` (C++ firmware DSP vs Python), `test_pipeline_synthetic.py` (windowed path mechanics). |
+| `tests/` | `test_dsp_parity.py` (C++ firmware DSP vs Python), `test_pipeline_synthetic.py` (windowed path mechanics), `test_sensor_gate.py` (accelerometer check). |
 
 ## 3. Data: two schemas
 
@@ -64,7 +65,11 @@ There are no fault labels (the machine is a working household appliance), so the
 * **Fault test:** inject each fault kind × 4 severities into c's measurements from mid-cycle (3-minute ramp). Measure clean detection (alarm after onset, none before) and delay.
 * **Report:** false-alarm cycles k/n with a one-sided 95% Clopper-Pearson upper bound, plus detection rate vs severity and minimum detectable severity. Written to `models/loco_report.md` and `.json`.
 
-### Current result on the 8 legacy cycles (Mahalanobis, deployed)
+### Current result on the firmware-07 cycles (28 Dec 2026, Mahalanobis, with the sensor check)
+
+34 usable washes out of 39: 1 false alarm (95% upper bound 13%). Strongest simulated faults caught: bearing 28/34, imbalance 34/34, suspension 33/34, power drag 1/34. Without the sensor check the same model caught almost none of the bearing faults. Full report and the comparison: `outputs/fw07_loco_2026-12-28/loco_report.md`. The model file in `models/` was not retrained for this report; run `py ml/train_unsupervised_pdm.py` to fit it with the check.
+
+### Result on the 8 legacy cycles (Mahalanobis, `models/`)
 
 | | Result |
 |---|---|

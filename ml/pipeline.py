@@ -188,7 +188,7 @@ class PdmPipeline:
             "triggered_by": [t for t, f in firsts.items() if f >= 0],
             "max_persistence": round(float(s.max()), 3),
             "threshold_h": round(float(self.calibrator.h), 3),
-            "first_alarm_min": round(i * WINDOW_S / 60.0, 1) if i >= 0 else None,
+            "first_alarm_min": round(float(g["row"].iloc[i]) * WINDOW_S / 60.0, 1) if i >= 0 else None,
             "pct_windows_amber": round(100.0 * (g["band"] == "amber").mean(), 1),
             "pct_windows_red": round(100.0 * (g["band"] == "red").mean(), 1),
             "median_baseline_pct": round(float(g["baseline_pct"].median()), 1),

@@ -6,8 +6,9 @@ Steps
 -----
 1. Load data/real_sessions/*.csv (each file = one wash cycle).
 2. Pick the schema (firmware-07 window features if enough such cycles exist,
-   else the legacy snapshot schema) and audit the data (phase labels,
-   power availability, sensor re-mounting).
+   else the legacy snapshot schema), drop firmware-07 windows with an
+   impossible accelerometer reading (ml/sensor_gate.py) and audit the data
+   (phase labels, power availability, sensor re-mounting).
 3. Nested leave-one-cycle-out evaluation of every requested model
    (Mahalanobis, Isolation Forest, One-Class SVM) on healthy cycles and on
    severity-swept injected faults -> ml/models/loco_report.{md,json}.
@@ -49,6 +50,7 @@ from ml.feature_fusion import (REAL_SESSIONS_DIR, compute_features, detect_schem
                                load_sessions, session_power_valid)
 from ml.loco_eval import evaluate, to_markdown  # noqa: E402
 from ml.pipeline import PdmPipeline  # noqa: E402
+from ml.sensor_gate import apply_gate  # noqa: E402
 
 MODELS_DIR = BASE_DIR / "ml" / "models"
 ARTIFACT = MODELS_DIR / "pdm_detector.joblib"
@@ -117,7 +119,11 @@ def main() -> None:
     raw = raw_all[raw_all["session"].isin(keep)].copy()
     print(f"[DATA] {len(keep)} cycle(s) with schema '{schema}' "
           f"({n_win} firmware-07 cycle(s) available; need {MIN_WINDOWED_CYCLES} to switch)")
-    notes = audit(raw, schema)
+    gate_notes = []
+    if schema == "windowed":
+        raw, gate = apply_gate(raw)
+        gate_notes = gate.notes()
+    notes = gate_notes + audit(raw, schema)
     for n in notes:
         print("  -", n)
 
