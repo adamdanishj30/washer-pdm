@@ -65,9 +65,20 @@ There are no fault labels (the machine is a working household appliance), so the
 * **Fault test:** inject each fault kind × 4 severities into c's measurements from mid-cycle (3-minute ramp). Measure clean detection (alarm after onset, none before) and delay.
 * **Report:** false-alarm cycles k/n with a one-sided 95% Clopper-Pearson upper bound, plus detection rate vs severity and minimum detectable severity. Written to `models/loco_report.md` and `.json`.
 
-### Current result on the firmware-07 cycles (28 Dec 2026, Mahalanobis, with the sensor check)
+### Current result on the firmware-07 cycles (2 Jan 2027, Mahalanobis, with the sensor check)
 
-34 usable washes out of 39: 1 false alarm (95% upper bound 13%). Strongest simulated faults caught: bearing 28/34, imbalance 34/34, suspension 33/34, power drag 1/34. Without the sensor check the same model caught almost none of the bearing faults. Full report and the comparison: `outputs/fw07_loco_2026-12-28/loco_report.md`. The model file in `models/` was not retrained for this report; run `py ml/train_unsupervised_pdm.py` to fit it with the check.
+37 usable washes out of 42: 1 false alarm (95% upper bound 12%, the 9 November 08:52 recording, which is probably two washes in one file). Washes in which a simulated fault was caught, out of 37:
+
+| Fault | level 1 | level 2 | level 3 | level 4 |
+|---|---|---|---|---|
+| Bearing impulses (x healthy high-band level) | 0.25: 1 | 0.5: 2 | 1: 19 | 2: 33 |
+| Suspension rocking (m/s² RMS) | 0.05: 1 | 0.1: 16 | 0.2: 25 | 0.5: 34 |
+| Imbalance in spin (m/s² RMS) | 0.2: 1 | 0.5: 1 | 1: 6 | 2: 15 |
+| Power drag (W) | 20: 1 | 40: 1 | 80: 1 | 160: 1 |
+
+The 1 in every row is the false-alarm wash, so read it as zero. Faults are added only while the drum is moving (`drum_state` in `fault_injection.py`), and imbalance only in spin. The 28 December report added them to still windows too, which made imbalance (34/34) and suspension (33/34) look much easier to catch. Healthy spin vibration is about 0.7 m/s², so an imbalance has to add more than the machine's own shaking before this model sees it. Full report: `outputs/fw07_loco_2027-01-02/loco_report.md`.
+
+`models/pdm_detector_meta.json` now describes a model fitted on these 37 washes. Until now it described one fitted on made-up test data. The model file itself is not in git: run `py ml/train_unsupervised_pdm.py --skip-eval` to make it.
 
 ### Result on the 8 legacy cycles (Mahalanobis, `models/`)
 

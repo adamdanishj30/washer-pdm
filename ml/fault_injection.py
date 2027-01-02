@@ -16,6 +16,11 @@ Rules this module follows (fixes for v2's synthetic_fault_generator.py)
 4. A fault starts at `onset_frac` of the cycle and ramps in over ~3 minutes,
    so detection DELAY can be measured and the healthy first part of the cycle
    doubles as a false-alarm check.
+5. A mechanical fault only shows while the drum moves. Without phase labels the
+   drum state is read from the recorded window (see drum_state). Until Jan 2027
+   unlabelled washes got the fault in EVERY window, still ones included. A small
+   vibration added to a still machine is easy to spot, so imbalance and
+   suspension looked far easier to detect than they are.
 
 Limits - state these when you report results
 --------------------------------------------
@@ -50,20 +55,23 @@ FAULTS: Dict[str, Dict] = {
                           meaning="sustained broadband noise increase (+10% .. +100% sound pressure)"),
     "vibration_rise": dict(schema="legacy", unit="m/s2 RMS", levels=[0.02, 0.05, 0.10, 0.20],
                            meaning="added random cabinet vibration (looser suspension / imbalance)"),
-    "power_drag": dict(schema="both", unit="W", levels=[5.0, 10.0, 20.0, 40.0],
+    "power_drag": dict(schema="both", unit="W", levels=[20.0, 40.0, 80.0, 160.0],
                        meaning="extra motor power to overcome friction"),
     # ---------------- windowed (firmware 07 features) ----------------
-    "bearing_impulsive": dict(schema="windowed", unit="x hp RMS", levels=[0.10, 0.25, 0.50, 1.00],
+    "bearing_impulsive": dict(schema="windowed", unit="x hp RMS", levels=[0.25, 0.50, 1.00, 2.00],
                               meaning="impulsive 2-8 kHz energy (spall impacts), amplitude relative to "
                                       "the healthy high-band RMS"),
-    "suspension_rocking": dict(schema="windowed", unit="m/s2 RMS", levels=[0.01, 0.02, 0.05, 0.10],
+    "suspension_rocking": dict(schema="windowed", unit="m/s2 RMS", levels=[0.05, 0.10, 0.20, 0.50],
                                meaning="extra 0.5-15 Hz cabinet rocking (worn damper)"),
-    "imbalance_1x": dict(schema="windowed", unit="m/s2 RMS", levels=[0.02, 0.05, 0.10, 0.20],
+    "imbalance_1x": dict(schema="windowed", unit="m/s2 RMS", levels=[0.20, 0.50, 1.00, 2.00],
                          meaning="extra once-per-revolution vibration during spin"),
 }
 
 IMPULSE_KURTOSIS = 20.0      # kurtosis of an impact train (Gaussian = 3)
 RAMP_WINDOWS = 36            # 36 x 5 s = 3 minute ramp-in
+SPIN_HZ = (8.0, 25.0)        # drum rotation during spin
+SPIN_W = (60.0, 1500.0)      # motor running, heater off
+TURNING_MAG_STD = 0.045      # m/s2
 
 
 def faults_for_schema(schema: str, has_power: bool) -> List[str]:
@@ -99,6 +107,18 @@ def _mix_kurtosis(k_b, s_b, k_i, s_i):
     return (k_b * vb ** 2 + k_i * vi ** 2 + 6 * vb * vi) / np.maximum((vb + vi) ** 2, 1e-12)
 
 
+def drum_state(df: pd.DataFrame) -> np.ndarray:
+    """
+    'idle' / 'wash' / 'spin' for firmware-07 windows, from the healthy recording.
+    Used only to decide where a fault is ADDED; the detector never sees it.
+    spin: 8-25 Hz rotation (480-1500 rpm) with motor power, heater off.
+    wash: vibration above the sensor's own noise (0.033 m/s2 with the motor off).
+    """
+    spin = (df["vib_dom_hz"].between(SPIN_HZ[0], SPIN_HZ[1]) & (df["vib_dom_rms"] > 0.1)
+            & df["power_w"].between(SPIN_W[0], SPIN_W[1]))
+    return np.where(spin, "spin", np.where(df["vib_mag_std"] > TURNING_MAG_STD, "wash", "idle"))
+
+
 # =============================================================================
 # SECTION 3: Injection
 # =============================================================================
@@ -115,6 +135,8 @@ def inject(session_df: pd.DataFrame, kind: str, severity: float,
     ramp = _ramp(n, onset)
     rng = np.random.default_rng(seed)
     grp = df["phase_group"].to_numpy() if "phase_group" in df.columns else np.array(["unlabelled"] * n)
+    if "vib_mag_std" in df.columns:
+        grp = np.where(grp == "unlabelled", drum_state(df), grp)
     rot = np.isin(grp, ROTATING_GROUPS).astype(float)
     a = ramp * severity
 
