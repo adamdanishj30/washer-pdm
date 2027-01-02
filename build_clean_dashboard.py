@@ -114,11 +114,9 @@ def discover_all_sessions():
     real_dir = os.path.join(data_dir, 'real_sessions')
     test_dir = os.path.join(data_dir, 'testing_data')
     sessions = {}
-    options = []
-    
+
     # 1. Real Wash Sessions (from data/real_sessions)
     context_map = load_session_context_map()
-    real_options = []
     if os.path.exists(real_dir):
         files = sorted(os.listdir(real_dir), reverse=True)
         for fname in files:
@@ -231,15 +229,8 @@ def discover_all_sessions():
                     'category': 'real',
                     'summary': summary
                 }
-                real_options.append(f'<option value="{s_key}">{disp}</option>')
-                
-    if real_options:
-        options.append('<optgroup label="🧺 Real Wash Sessions">')
-        options.extend(real_options)
-        options.append('</optgroup>')
 
     # 2. Testing & Calibration Data (from data/testing_data)
-    test_options = []
     real_filenames = set(os.listdir(real_dir)) if os.path.exists(real_dir) else set()
     if os.path.exists(test_dir):
         for fname in sorted(os.listdir(test_dir), reverse=True):
@@ -278,16 +269,67 @@ def discover_all_sessions():
                         'data': rows,
                         'category': 'test'
                     }
-                    test_options.append(f'<option value="{s_key}">{disp}</option>')
-                    
-    if test_options:
-        options.append('<optgroup label="🧪 Testing & Bench Calibration">')
-        options.extend(test_options)
-        options.append('</optgroup>')
 
-    return sessions, '\n            '.join(options)
+    return sessions
 
-PRESET_SESSIONS_DICT, PRESET_OPTIONS_HTML = discover_all_sessions()
+PRESET_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preset_sessions.js')
+
+
+def load_published_sessions(path=PRESET_FILE):
+    """Sessions in the preset_sessions.js that is already on the site ({} if there is none)."""
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    marker = 'const PRESET_SESSIONS = '
+    return json.loads(text[text.index(marker) + len(marker):text.rindex(';')])
+
+
+def _fullness(session):
+    """How much a session holds: vibration columns first, then real over test, then rows."""
+    return len(session['data'][0]), session['category'] == 'real', len(session['data'])
+
+
+def merge_published(on_disk, published):
+    """
+    Most wash CSVs exist only on one computer, so a rebuild anywhere else used
+    to drop every wash it could not find. Published sessions are kept, and when
+    the same wash is there twice the fuller copy wins. Returns newest first,
+    real washes before tests.
+    """
+    merged = dict(on_disk)
+    for key, session in published.items():
+        if key not in merged or _fullness(session) > _fullness(merged[key]):
+            merged[key] = session
+
+    # One wash can have two names: ..._HHMM (all columns) and ..._HHMMSS (older 8-column export),
+    # and a file can move between the real and test folders.
+    best = {}
+    names = {s['name'] for s in merged.values()}
+    for key, session in merged.items():
+        m = re.match(r'(wash_cycle_\d{4}-\d{2}-\d{2}_\d{4})\d{2}$', session['name'])
+        wash = m.group(1) if m and m.group(1) in names else session['name']
+        if wash not in best or _fullness(session) > _fullness(best[wash][1]):
+            best[wash] = (key, session)
+    ordered = sorted(best.values(), key=lambda ks: ks[1]['name'], reverse=True)
+    return dict([ks for ks in ordered if ks[1]['category'] == 'real']
+                + [ks for ks in ordered if ks[1]['category'] != 'real'])
+
+
+def session_options(sessions):
+    """<option> list for the session picker, grouped like the sessions."""
+    out = []
+    for category, label in (('real', '🧺 Real Wash Sessions'), ('test', '🧪 Testing & Bench Calibration')):
+        rows = [f'<option value="{k}">{s["displayName"]}</option>' for k, s in sessions.items() if s['category'] == category]
+        if rows:
+            out += [f'<optgroup label="{label}">', *rows, '</optgroup>']
+    return '\n            '.join(out)
+
+
+# `--only-disk` rebuilds from the CSVs on this computer alone (use it to remove a published session).
+_published = {} if '--only-disk' in sys.argv else load_published_sessions()
+PRESET_SESSIONS_DICT = merge_published(discover_all_sessions(), _published)
+PRESET_OPTIONS_HTML = session_options(PRESET_SESSIONS_DICT)
 PRESET_SESSIONS_JSON = json.dumps(PRESET_SESSIONS_DICT)
 FIRST_SESSION_KEY = next(iter(PRESET_SESSIONS_DICT.keys())) if PRESET_SESSIONS_DICT else 'preset_wash_0800'
 FIRST_SESSION_NAME = PRESET_SESSIONS_DICT[FIRST_SESSION_KEY]['name'] if PRESET_SESSIONS_DICT else 'Wash Session'
