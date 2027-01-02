@@ -1,0 +1,430 @@
+{
+  "generated": "2027-01-02T12:35:00",
+  "schema": "windowed",
+  "data_notes": [
+    "Sensor check: windows with an impossible accelerometer reading were dropped (more than 1.5 m/s^2 away from gravity, or more than 30 deg from the start of the wash).",
+    "Washes that lost more than 5% of their windows: wash_cycle_2026-10-24_0631 (8%), wash_cycle_2026-11-01_0528 (40%), wash_cycle_2026-11-02_0637 (16%), wash_cycle_2026-11-09_0852 (13%), wash_cycle_2026-12-14_0845 (29%), wash_cycle_2026-12-20_0459 (20%), wash_cycle_2026-12-21_0756 (36%).",
+    "Washes left out because over half their windows were bad: wash_cycle_2026-10-27_0624 (59%), wash_cycle_2026-11-02_0851 (100%), wash_cycle_2026-11-18_1046 (68%), wash_cycle_2026-11-30_0535 (62%), wash_cycle_2026-12-20_0747 (100%).",
+    "37 healthy cycles, 31,753 windows of 5 s; effective sample size for cycle-level claims is 37, not 31,753 (consecutive windows are strongly correlated).",
+    "SmartThings phase labels present on 0% of windows -> the model is NOT phase-conditioned (one pooled model for the whole cycle).",
+    "Accelerometer gravity vector moved by up to 2.42 m/s^2 between cycles (sensor re-mounted/tilted) -> only orientation-independent vibration features are used."
+  ],
+  "results": [
+    {
+      "model": "mahalanobis",
+      "schema": "windowed",
+      "uses_power": true,
+      "n_cycles": 37,
+      "false_alarm_cycles": 1,
+      "false_alarm_rate_upper95": 0.122,
+      "healthy_window_red_pct": 0.54,
+      "healthy_window_amber_pct": 4.37,
+      "per_cycle": [
+        {
+          "session": "wash_cycle_2026-10-19_0911",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.78,
+          "h": 1.4880306532184964
+        },
+        {
+          "session": "wash_cycle_2026-10-20_0744",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 1.241,
+          "h": 1.5756038036793691
+        },
+        {
+          "session": "wash_cycle_2026-10-21_0514",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.37,
+          "h": 1.4901837665291107
+        },
+        {
+          "session": "wash_cycle_2026-10-21_0631",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.732,
+          "h": 1.4891426918750026
+        },
+        {
+          "session": "wash_cycle_2026-10-24_0631",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.324,
+          "h": 1.4812759965260973
+        },
+        {
+          "session": "wash_cycle_2026-10-27_0918",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.567,
+          "h": 1.4806224431751742
+        },
+        {
+          "session": "wash_cycle_2026-10-28_0832",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.394,
+          "h": 1.4785548361926335
+        },
+        {
+          "session": "wash_cycle_2026-10-29_0625",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.855,
+          "h": 1.4851079620720928
+        },
+        {
+          "session": "wash_cycle_2026-10-30_0726",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.53,
+          "h": 1.4848951473840808
+        },
+        {
+          "session": "wash_cycle_2026-11-01_0528",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.722,
+          "h": 1.4888996202723523
+        },
+        {
+          "session": "wash_cycle_2026-11-02_0637",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.469,
+          "h": 1.488400241739937
+        },
+        {
+          "session": "wash_cycle_2026-11-08_0557",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.09,
+          "h": 1.4843768457486755
+        },
+        {
+          "session": "wash_cycle_2026-11-09_0658",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.183,
+          "h": 1.4864763418328888
+        },
+        {
+          "session": "wash_cycle_2026-11-09_0852",
+          "healthy_alarm": true,
+          "triggered_by": [
+            "power"
+          ],
+          "healthy_max_persistence": 1.229,
+          "h": 1.6726000789097644
+        },
+        {
+          "session": "wash_cycle_2026-11-10_0634",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.505,
+          "h": 1.4800620610917885
+        },
+        {
+          "session": "wash_cycle_2026-11-11_0802",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.232,
+          "h": 1.4744491032230458
+        },
+        {
+          "session": "wash_cycle_2026-11-14_0542",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.618,
+          "h": 1.4785344106640657
+        },
+        {
+          "session": "wash_cycle_2026-11-17_0521",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.436,
+          "h": 1.483051987568495
+        },
+        {
+          "session": "wash_cycle_2026-11-26_0618",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.168,
+          "h": 1.4887333170456467
+        },
+        {
+          "session": "wash_cycle_2026-12-02_0655",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.356,
+          "h": 1.4907937075548292
+        },
+        {
+          "session": "wash_cycle_2026-12-03_0805",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.997,
+          "h": 1.5265321439305817
+        },
+        {
+          "session": "wash_cycle_2026-12-05_0445",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.748,
+          "h": 1.4786458926062553
+        },
+        {
+          "session": "wash_cycle_2026-12-06_1408",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.994,
+          "h": 1.4894650692087779
+        },
+        {
+          "session": "wash_cycle_2026-12-07_0632",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.544,
+          "h": 1.4739611223323532
+        },
+        {
+          "session": "wash_cycle_2026-12-12_0457",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.822,
+          "h": 1.4840910950988007
+        },
+        {
+          "session": "wash_cycle_2026-12-12_0640",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.444,
+          "h": 1.4846244980244767
+        },
+        {
+          "session": "wash_cycle_2026-12-13_0613",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.671,
+          "h": 1.4779875118680093
+        },
+        {
+          "session": "wash_cycle_2026-12-14_0845",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.255,
+          "h": 1.4866572992498068
+        },
+        {
+          "session": "wash_cycle_2026-12-16_0503",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.443,
+          "h": 1.479448025671763
+        },
+        {
+          "session": "wash_cycle_2026-12-18_0642",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.753,
+          "h": 1.483022786966867
+        },
+        {
+          "session": "wash_cycle_2026-12-20_0459",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.543,
+          "h": 1.480424297668702
+        },
+        {
+          "session": "wash_cycle_2026-12-21_0756",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.587,
+          "h": 1.482777374596756
+        },
+        {
+          "session": "wash_cycle_2026-12-22_1101",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 1.054,
+          "h": 1.4795987673240356
+        },
+        {
+          "session": "wash_cycle_2026-12-23_0651",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.99,
+          "h": 1.48892272062716
+        },
+        {
+          "session": "wash_cycle_2026-12-30_0652",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.666,
+          "h": 1.4749777286498915
+        },
+        {
+          "session": "wash_cycle_2026-12-30_0854",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.846,
+          "h": 1.4772288399733557
+        },
+        {
+          "session": "wash_cycle_2027-01-01_0818",
+          "healthy_alarm": false,
+          "triggered_by": [],
+          "healthy_max_persistence": 0.793,
+          "h": 1.478046205001611
+        }
+      ],
+      "faults": {
+        "power_drag": {
+          "unit": "W",
+          "meaning": "extra motor power to overcome friction",
+          "levels": [
+            {
+              "severity": 20.0,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.6,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 40.0,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.5,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 80.0,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 21.9,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 160.0,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 21.5,
+              "post_onset_red_pct": 0.5
+            }
+          ],
+          "min_detectable_severity": null
+        },
+        "bearing_impulsive": {
+          "unit": "x hp RMS",
+          "meaning": "impulsive 2-8 kHz energy (spall impacts), amplitude relative to the healthy high-band RMS",
+          "levels": [
+            {
+              "severity": 0.25,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.7,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 0.5,
+              "clean_detect_rate": 0.054,
+              "detect_rate": 0.054,
+              "median_delay_min": 21.3,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 1.0,
+              "clean_detect_rate": 0.514,
+              "detect_rate": 0.514,
+              "median_delay_min": 15.0,
+              "post_onset_red_pct": 0.8
+            },
+            {
+              "severity": 2.0,
+              "clean_detect_rate": 0.892,
+              "detect_rate": 0.892,
+              "median_delay_min": 8.9,
+              "post_onset_red_pct": 6.3
+            }
+          ],
+          "min_detectable_severity": 2.0
+        },
+        "suspension_rocking": {
+          "unit": "m/s2 RMS",
+          "meaning": "extra 0.5-15 Hz cabinet rocking (worn damper)",
+          "levels": [
+            {
+              "severity": 0.05,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.7,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 0.1,
+              "clean_detect_rate": 0.432,
+              "detect_rate": 0.432,
+              "median_delay_min": 15.7,
+              "post_onset_red_pct": 1.9
+            },
+            {
+              "severity": 0.2,
+              "clean_detect_rate": 0.676,
+              "detect_rate": 0.676,
+              "median_delay_min": 8.1,
+              "post_onset_red_pct": 20.5
+            },
+            {
+              "severity": 0.5,
+              "clean_detect_rate": 0.919,
+              "detect_rate": 0.919,
+              "median_delay_min": 5.9,
+              "post_onset_red_pct": 36.8
+            }
+          ],
+          "min_detectable_severity": 0.5
+        },
+        "imbalance_1x": {
+          "unit": "m/s2 RMS",
+          "meaning": "extra once-per-revolution vibration during spin",
+          "levels": [
+            {
+              "severity": 0.2,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.7,
+              "post_onset_red_pct": 0.5
+            },
+            {
+              "severity": 0.5,
+              "clean_detect_rate": 0.027,
+              "detect_rate": 0.027,
+              "median_delay_min": 22.7,
+              "post_onset_red_pct": 0.6
+            },
+            {
+              "severity": 1.0,
+              "clean_detect_rate": 0.162,
+              "detect_rate": 0.162,
+              "median_delay_min": 17.3,
+              "post_onset_red_pct": 5.7
+            },
+            {
+              "severity": 2.0,
+              "clean_detect_rate": 0.405,
+              "detect_rate": 0.405,
+              "median_delay_min": 16.0,
+              "post_onset_red_pct": 12.5
+            }
+          ],
+          "min_detectable_severity": null
+        }
+      },
+      "seconds": 174.5
+    }
+  ]
+}

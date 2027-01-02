@@ -51,10 +51,10 @@ Sensors ──► ESP32 (dual core) ──► Firebase RTDB ──► Live dashb
 | Data | 13 wash sessions, 9,114 training-ready rows (as of 21 Oct), 4 complete firmware-07 cycles | `data/real_sessions/` |
 | Vibration idle → spin | over 20× | firmware-07 cycles |
 | Drum frequency in final spin | ≈ 20 Hz (≈ 1,200 rpm) in all 4 firmware-07 cycles | `ml/models/cycle_signature_report.md` |
-| Nested leave-one-wash-out test (28 Dec 2026, 34 healthy washes, 28,897 windows) | 1 of 34 healthy washes falsely flagged (95% upper bound 13%). Strongest simulated faults caught: bearing in 28 of 34, imbalance in 34 of 34, suspension in 33 of 34, power drag in 1 of 34 (that one also alarms with no fault) | `ml/outputs/fw07_loco_2026-12-28/loco_report.md` |
-| Sensor check | 5 of 39 firmware-07 washes left out because over half their accelerometer readings were impossible; bad readings dropped from 7 more | `ml/sensor_gate.py` |
+| Nested leave-one-wash-out test (2 Jan 2027, 37 healthy washes, 31,753 windows) | 1 of 37 healthy washes falsely flagged (95% upper bound 12%). Strongest simulated faults caught: bearing in 33 of 37, suspension in 34 of 37, imbalance in 15 of 37, power drag in 1 of 37 (that one also alarms with no fault) | `ml/outputs/fw07_loco_2027-01-02/loco_report.md` |
+| Sensor check | 5 of 42 firmware-07 washes left out because over half their accelerometer readings were impossible; bad readings dropped from 7 more | `ml/sensor_gate.py` |
 
-**Limits, stated plainly:** the test used 34 healthy washes from one machine, with no wash-phase labels. Faults were simulated, not real, and the weakest ones were mostly missed. The first test on 9 washes (31 Oct) is kept in `ml/outputs/fw07_loco_2026-10-31/`; its result did not hold on more washes until the bad accelerometer readings were dropped. An earlier test on 8 washes in the older snapshot format is kept in `ml/models/loco_report.md`.
+**Limits, stated plainly:** the test used 37 healthy washes from one machine, with no wash-phase labels. Faults were simulated, not real, and the weakest ones were mostly missed. This replaces the 28 December result (imbalance 34 of 34, suspension 33 of 34), which was too good: that test also added the faults while the drum was standing still. The first test on 9 washes (31 Oct) is kept in `ml/outputs/fw07_loco_2026-10-31/`, and an earlier test on 8 washes in the older snapshot format in `ml/models/loco_report.md`.
 
 ## 5. Impact: Planet · Energy Efficiency
 
