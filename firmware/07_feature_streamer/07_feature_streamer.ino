@@ -71,7 +71,7 @@
 // -------------------------------------------------------------------------
 // SECTION 3: Build-time configuration
 // -------------------------------------------------------------------------
-#define FW_VERSION              "07.0.0"
+#define FW_VERSION              "07.0.1"
 #define SCHEMA_VERSION          3          // Firebase record schema (ml/feature_fusion.py reads this)
 
 #ifndef USE_TAPO
@@ -265,11 +265,24 @@ static void initMPU() {
 
 // Drain the FIFO into the vibration accumulator. Returns samples read.
 // Counters are passed by reference so the caller owns them per window.
+//
+// The FIFO is a plain byte stream: 6 bytes per sample, with no marker for where
+// a sample starts. If one I2C read is cut short, every later sample is read from
+// the wrong byte, which swaps X/Y/Z or gives ~100 m/s^2 of "gravity" until the
+// FIFO is reset. Firmware 07.0.0 never noticed; some washes stayed wrong to the
+// end and the next wash inherited it. Two checks now reset the FIFO:
+//   1. a read returned fewer bytes than asked for;
+//   2. the byte count is not a whole number of samples three times in a row
+//      (once can happen when the sensor is in the middle of writing a sample).
+// Every reset is counted in `ovf`, so it shows up in the record as fifo_overflows.
 static int drainMpuFifo(uint16_t& ovf, uint16_t& clip) {
   // INT_STATUS bit 4 = FIFO_OFLOW (cleared on read). Overflow = lost samples.
   if (mpuRead8(0x3A) & 0x10) { ovf++; mpuFifoReset(); return 0; }
   uint16_t count = mpuFifoCount();
   if (count >= 1008) { ovf++; mpuFifoReset(); return 0; }   // 1024-byte FIFO almost full
+  static uint8_t odd_counts = 0;
+  odd_counts = (count % 6) ? odd_counts + 1 : 0;
+  if (odd_counts >= 3) { odd_counts = 0; ovf++; mpuFifoReset(); return 0; }
   int samples = count / 6;
   int done = 0;
   const float k = 9.80665f / 2048.0f;                        // counts -> m/s^2 at +/-16 g
@@ -279,10 +292,18 @@ static int drainMpuFifo(uint16_t& ovf, uint16_t& clip) {
     Wire.write(0x74);                                        // FIFO_R_W (streams FIFO bytes)
     Wire.endTransmission(false);
     Wire.requestFrom((uint8_t)MPU_ADDR, (size_t)(chunk * 6), true);
-    for (int i = 0; i < chunk && Wire.available() >= 6; ++i) {
-      const int16_t rx = (int16_t)((Wire.read() << 8) | Wire.read());
-      const int16_t ry = (int16_t)((Wire.read() << 8) | Wire.read());
-      const int16_t rz = (int16_t)((Wire.read() << 8) | Wire.read());
+    if (Wire.available() != chunk * 6) {
+      while (Wire.available()) Wire.read();                  // drop the partial read
+      ovf++;
+      mpuFifoReset();
+      return done;
+    }
+    for (int i = 0; i < chunk; ++i) {
+      uint8_t b[6];
+      for (uint8_t& v : b) v = (uint8_t)Wire.read();
+      const int16_t rx = (int16_t)((b[0] << 8) | b[1]);
+      const int16_t ry = (int16_t)((b[2] << 8) | b[3]);
+      const int16_t rz = (int16_t)((b[4] << 8) | b[5]);
       if (abs(rx) > 32700 || abs(ry) > 32700 || abs(rz) > 32700) clip++;
       g_vib.addSample(rx * k, ry * k, rz * k);
       ++done;
